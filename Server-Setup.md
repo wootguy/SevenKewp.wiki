@@ -1,26 +1,3 @@
-# Building the client
-If you're a player, you don't need to install anything or build this mod. Just join a server showing "Half-Life Co-op" in the game column. Vanilla Half-Life clients are able to play with a few limitations.
-
-### 2025/08/17: The client isn't ready yet. It will not work properly if you join the server using it. I updated this page early not thinking anyone would try bulding it. I need about a week or 2 to get a testable version ready. I'm planning to add an auto-updater so you don't need to manually install a new version every day.
-
-Build instructions:
-1. Install dependendies.  
-   Windows: Install Git, CMake, and Visual Studio  
-   Debian: `apt install git cmake build-essential gcc-multilib g++-multilib libc6-dev-i386 mesa-common-dev`
-1. Open a shell somewhere and clone the repo: `git clone --recurse-submodules https://github.com/wootguy/SevenKewp`
-1. Run `scripts/build_client.bat` (Windows) or `scripts/build_client.sh` (Linux).
-1. Copy the contents of `SevenKewp/build_client/output/` to `Steam/steamapps/common/Half-Life/valve_addon/`.
-   - Create the `valve_addon` folder if it doesn't already exist.
-1. Launch the game and enable `Options` -> `Content` -> `Allow custom addon content`
-   - This forces the game to load files in `valve_addon` before `valve`, meaning the client library you just built will be loaded in place of the default one.
-1. Try it out! Join a Half-Life Co-op server. Some features are disabled if you join a deathmatch server to prevent cheating (e.g. thirdperson camera)
-
-### WARNING: USE CUSTOM CLIENTS AT YOUR OWN RISK
-
-Executables distributed outside of Steam are subject to Valve Anti-Cheat (VAC) detection. Running this client may trigger VAC protections and result in a permanent VAC ban on your Steam account.
-
-That said, I have observed players using the [HLBugfixed](https://github.com/tmp64/BugfixedHL-Rebased) and [Adrenaline Gamer](https://openag.pro/) clients for one year on my secure server without them being VAC banned. According to my understanding of the [VAC documentation](https://partner.steamgames.com/doc/features/anticheat), executables need to be manually reported as a cheat to Valve for its signature to be detected. I have not added cheats to this client.
-
 # Building the server
 Note: If you're a player, you don't need to install anything or build this mod. Just join a server showing "Half-Life Co-op" in the game column. The mod is totally server-side. A custom client might be created later but it will be optional.  
 
