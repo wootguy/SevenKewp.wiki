@@ -1,6 +1,4 @@
 # Building the server
-Note: If you're a player, you don't need to install anything or build this mod. Just join a server showing "Half-Life Co-op" in the game column. The mod is totally server-side. A custom client might be created later but it will be optional.  
-
 1. Install dependendies.  
    Windows: Install Git, CMake, and Visual Studio  
    Debian: `apt install git cmake build-essential gcc-multilib g++-multilib libc6-dev-i386 mesa-common-dev`
