@@ -20,6 +20,7 @@ Note: Many of these features are enabled only in Half-Life Co-op servers.
 - Reworked chat:
   - History shown while typing a message.
   - `hud_saytext_lines` CVar - Controls how many chat messages can be shown at once (5 in HL. 10 recommend.).
+  - `hud_saytext_time` behavior changed. It controls individual message display time, not history scroll time.
   - Chat grows from bottom to top.
   - Chat input appears under the chat, not at the top of the screen.
   - Chat messages appear in the console instantly, not when they disappear.
