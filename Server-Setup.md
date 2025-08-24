@@ -62,6 +62,6 @@ Sven Co-op maps often need converting before they can be used in Half-Life. Not 
 1. Extract a map package to the folder (`maps/` should end up next to the script)
 2. Run the script
 
-The script will fail on certain things like models with invalid textures. Those models need manual edits. Maps made for Sven Co-op 5.x sometimes need special attention (map moving/splitting to fit in the +/-4096 grid, texture resizing, etc.). The master branch of [bspguy](https://github.com/wootguy/bspguy) has porting tools to help with this.
+Maps made for Sven Co-op 5.x often need special attention (map moving/splitting to fit in the +/-4096 grid, texture resizing, etc.). [bspguy](https://github.com/wootguy/bspguy) has porting tools to help with this.
 
 So far, I've had the only server hosting sven maps so I don't bother renaming files that the script modifies. That's a horrible practice and will cause crashes once other server ops start hosting without reading this section.
