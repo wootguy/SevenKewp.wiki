@@ -11,4 +11,4 @@
 1. Try it out! Join a Half-Life Co-op server. Some features are disabled if you join a deathmatch server to prevent cheating (e.g. thirdperson camera)
 
 
-Note: If the latest code commit does not match the latest release commit, then the client will likely be broken if you join my server. The server and client must be updated in sync and I only do this when there's a new release. So, don't build or download artifacts from the Actions tab if your intent is to get the new features/fixes before I finish the release.
+Note: If the latest code commit does not match the latest release commit, then the client will likely be broken if you join my server. The server and client must be updated in sync and I only do this when there's a new release. So, don't build or download artifacts from the Actions tab if your intent is to get the new features/fixes before I finish the release. Build using the latest tagged commit instead.
