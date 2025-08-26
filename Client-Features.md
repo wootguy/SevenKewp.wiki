@@ -63,3 +63,4 @@ Note: Many of these features are enabled only in Half-Life Co-op servers.
 - Mp5/Glock reloading twice when holding the reload key (aa62b90)
 - Egon flare not displayed in HLDM (57a02e6)
 - Weapon deploy animations not playing with `lastinv`
+- Integer overflow in team scores (32767 + 1 = -32768).
