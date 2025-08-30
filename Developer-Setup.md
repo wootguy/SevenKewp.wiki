@@ -2,7 +2,7 @@ This wiki will set you up to develop/debug the mod and native plugins.
 
 # Setting up Visual Studio for development
 
-1. Set up the server as described [here](https://github.com/wootguy/SevenKewp/wiki/Developer-Setup)
+1. Set up the server as described [here](https://github.com/wootguy/SevenKewp/wiki/Server-Setup)
 2. Open `SevenKewp/build/sevenkewp.sln`
 3. Right click the `server` project and select `Properties`.  
 4. Set `General` -> `Output Directory` to the `dlls` path on your dedicated server (`Half-Life/valve/dlls`)  
