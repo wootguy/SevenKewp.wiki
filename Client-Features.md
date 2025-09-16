@@ -49,6 +49,12 @@ Note: Many of these features are enabled only in Half-Life Co-op servers.
 - `slot1`-`slot10` are automatically bound to number keys 1-0 so that new weapon slots and large text menus work.
 - Added name tags with health display (controlled with `cl_nametags` and `cl_nametags_hp`)
   - Set `cl_nametags` to 2 to display tags through walls with a distance to each player.
+  - `cl_name_tags_hp` 0 = Disable. 1 = Enable. 2 = Display HP without name.
+- Dynamic crosshairs.
+  - `hud_crosshair_mode` 0 = HL crosshairs, 1 = Dynamic crosshairs, 2 = Dynamic + enable for weapons that don't normally have crosshairs.  
+  - `hud_crosshair_length`  Length of the crosshair lines.
+  - `hud_crosshair_width` Thickness of the crosshair lines. -1 = Set automatically according to screen resolution.
+  - `hud_crosshair_border` Thickness of the outline. 0 = Disable.
 
 ## For mappers and coders
 - Weapon limits increased:
