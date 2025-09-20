@@ -64,7 +64,7 @@ Note: Many of these features are enabled only in Half-Life Co-op servers.
     - 100,000+ epoly = poorly optimized player models, or too many models in general.
 - `slot1`-`slot10` are automatically bound to number keys 1-0 so that new weapon slots and large text menus work.
 - Added name tags with health display (controlled with `cl_nametags` and `cl_nametags_hp`)
-- Dynamic crosshairs that display the real accuracy of each weapon (`hud_crosshair_*).
+- Dynamic crosshairs that display the real accuracy of each weapon (`hud_crosshair_*`).
 
 ## For mappers and coders
 - Weapon limits increased:
