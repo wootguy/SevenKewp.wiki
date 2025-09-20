@@ -1,5 +1,7 @@
 The custom client is based on the HL25 SDK. It does not run with the steam_legacy engine.
 
+Many client features are enabled only in SevenKewp servers to prevent cheating in PvP servers.
+
 # Command Reference
 CVar | Description
 --- | ---
@@ -17,8 +19,6 @@ hud_saytext_lines | Set max lines of chat history.
 impulse 222 | Use a weapon's tertiary attack (dual uzi)
 
 # New Features
-Note: Many of these features are enabled only in Half-Life Co-op servers.
-
 ## For Players
 - **MORE GUNZ**:
   - Sniper rifle (from Opposing force)
@@ -31,8 +31,6 @@ Note: Many of these features are enabled only in Half-Life Co-op servers.
   - 6 weapon slots.
 - Lagless RPG laser and Egon flare.
 - Reworked thirdperson camera using `+thirdperson`:
-  - Allowed in Co-op servers. Disallowed in HLDM servers (no cheating...)
-  - Hold your `+thirdperson` button to rotate the camera with the mouse and zoom in/out with the scroll wheel.
 - Reworked chat:
   - History shown while typing a message.
   - `hud_saytext_lines` CVar - Controls how many chat messages can be shown at once (5 in HL. 10 recommend.).
@@ -59,9 +57,6 @@ Note: Many of these features are enabled only in Half-Life Co-op servers.
 - `-nsfo` launch option - Disables fullscreen optimizations in Windows when using a borderless fullscreen window.
   - This fixes Windows screenshots, and fixes screen flicker and lag during alt-tab.
 - `cl_rspeeds` Cvar - displays `r_speeds 1` statistics as a HUD element instead of as console spam.
-  - Expect low FPS in either of these scenarios:
-    - 2000+ wpoly = poorly optimized map.
-    - 100,000+ epoly = poorly optimized player models, or too many models in general.
 - `slot1`-`slot10` are automatically bound to number keys 1-0 so that new weapon slots and large text menus work.
 - Added name tags with health display (controlled with `cl_nametags` and `cl_nametags_hp`)
 - Dynamic crosshairs that display the real accuracy of each weapon (`hud_crosshair_*`).
