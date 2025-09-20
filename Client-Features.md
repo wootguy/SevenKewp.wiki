@@ -1,5 +1,21 @@
 The custom client is based on the HL25 SDK. It does not run with the steam_legacy engine.
 
+# Command Reference
+CVar | Description
+--- | ---
++commandmenu | Open the command menu. An easier way to use most of the commands listed here. Special options for updating and restarting the client are here.
++thirdperson | Toggle thirdperson camera. Bind this to a key and hold it down to rotate the camera with the mouse and zoom in/out by scrolling. If you type `+thirdperson` in console then type `firstperson` to disable it, not `+thirdperson` again.
+cl_nametags | Controls player name tag display.<br>0 = Disable<br>1 = Enable<br>2 = X-Ray mode (tags shown through walls with a distance)
+cl_nametags_hp | Controls name tag health display.<br>0 = Disable<br>1 = Enable<br>2 = Show only HP without name
+cl_rspeeds | Set to 1 to show rendering stats (wpoly/epoly).
+hud_centerid | Centers target info text. Higher numbers move it lower, negative numbers move it higher. 0 moves it to the bottom left of the screen.
+hud_crosshair_mode | Sets crosshair display mode.<br>0 = HL default<br>1 = Dynamic<br>2 = Dynamic + show for weapons that don't normally have a crosshair (crowbar, tripmine, ...).
+hud_crosshair_length | Length of the crosshair lines.
+hud_crosshair_width | Thickness of the crosshair lines.<br>-1 = Set automatically by screen size.
+hud_crosshair_border | Thickness of the crosshair border.<br>0 = Disable border.
+hud_saytext_lines | Set max lines of chat history.
+impulse 222 | Use a weapon's tertiary attack (dual uzi)
+
 # New Features
 Note: Many of these features are enabled only in Half-Life Co-op servers.
 
@@ -50,7 +66,7 @@ Note: Many of these features are enabled only in Half-Life Co-op servers.
 - Added name tags with health display (controlled with `cl_nametags` and `cl_nametags_hp`)
   - Set `cl_nametags` to 2 to display tags through walls with a distance to each player.
   - `cl_name_tags_hp` 0 = Disable. 1 = Enable. 2 = Display HP without name.
-- Dynamic crosshairs.
+- Dynamic crosshairs that display the real accuracy of each weapon.
   - `hud_crosshair_mode` 0 = HL crosshairs, 1 = Dynamic crosshairs, 2 = Dynamic + enable for weapons that don't normally have crosshairs.  
   - `hud_crosshair_length`  Length of the crosshair lines.
   - `hud_crosshair_width` Thickness of the crosshair lines. -1 = Set automatically according to screen resolution.
@@ -72,3 +88,4 @@ Note: Many of these features are enabled only in Half-Life Co-op servers.
 - Egon flare not displayed in HLDM (57a02e6)
 - Weapon deploy animations not playing with `lastinv`
 - Integer overflow in team scores (32767 + 1 = -32768).
+- Crash leaving the game while your chat sound is playing.
