@@ -7,15 +7,22 @@ CVar | Description
 --- | ---
 +commandmenu | Open the command menu. An easier way to use most of the commands listed here. Special options for updating and restarting the client are here.
 +thirdperson | Toggle thirdperson camera. Bind this to a key and hold it down to rotate the camera with the mouse and zoom in/out by scrolling. If you type `+thirdperson` in console then type `firstperson` to disable it, not `+thirdperson` again.
+cl_debug | Displays some internal state details for your client, such as position, orientation, and weapon state.
 cl_nametags | Controls player name tag display.<br>0 = Disable<br>1 = Enable<br>2 = X-Ray mode (tags shown through walls with a distance)
 cl_nametags_hp | Controls name tag health display.<br>0 = Disable<br>1 = Enable<br>2 = Show only HP without name
+cl_nametags_info | Controls where to display HP/AP details when looking at a player.<br>0 = in the usual entity info area<br>1 = above the player's name tag
 cl_rspeeds | Set to 1 to show rendering stats (wpoly/epoly).
 hud_centerid | Centers target info text. Higher numbers move it lower, negative numbers move it higher. 0 moves it to the bottom left of the screen.
+hud_color | Change your HUD color. Use 3 digit RGB hex strings. Examples:<br>FFF = white<br>0FF = cyan<br>80F = purple<br>0 = automatic (custom map color or the default orange)
+hud_crosshair_color | Change your crosshair color. Same usage as hud_color. Set to 0 to match your HUD color.
+hud_crosshair_dot | Toggles the center dot for dynamic crosshairs (0/1)
+hud_crosshair_tee | Toggles the top line for dynamic crosshairs (0/1)
 hud_crosshair_mode | Sets crosshair display mode.<br>0 = HL default<br>1 = Dynamic<br>2 = Dynamic + show for weapons that don't normally have a crosshair (crowbar, tripmine, ...).
 hud_crosshair_length | Length of the crosshair lines.
 hud_crosshair_width | Thickness of the crosshair lines.<br>-1 = Set automatically by screen size.
 hud_crosshair_border | Thickness of the crosshair border.<br>0 = Disable border.
 hud_saytext_lines | Set max lines of chat history.
+hud_scale | Manually select HUD sprite scale. Reconnect to the server for your changes to take effect.<br>-1 = Set automatically by screen size (default HL25 behavior)<br>1 = 320x240<br>2 = 640x480 (steam_legacy mode. Most custom HUDs are designed for this)<br>3 = 2560x1440 (2k)<br>4 = 3840x2160 (4k)<br><br>To use a custom HUD mod, add `sprites/hud.txt` to `valve_addon/hlcoop/hud.txt`. This will override the SevenKewp hud and you will no longer get automatic data updates from the server.
 impulse 222 | Use a weapon's tertiary attack (dual uzi)
 
 # New Features
@@ -78,3 +85,4 @@ impulse 222 | Use a weapon's tertiary attack (dual uzi)
 - Weapon deploy animations not playing with `lastinv`
 - Integer overflow in team scores (32767 + 1 = -32768).
 - Crash leaving the game while your chat sound is playing.
+- `hud_centerid 0` text overlapping the health HUD at high resolutions
