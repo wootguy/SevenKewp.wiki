@@ -5,7 +5,7 @@ Most Sven Co-op entities and settings are implemented. Below are some mapping fe
 # New mapping features
 - Global sound/model replacement files can replace everything. Player movement sounds, default weapon sounds/effects, HUD selection sounds, etc. Stop adding weapon sounds to view model animations.
 - `weapon_knife` is a built-in entity.
-- `info_landmark` has new spawnflags for creating spawn points and speed up map porting.
+- `info_landmark` has new spawnflags for creating spawn points to speed up map porting.
   - 1 = Create spawn points on the floor, oriented away from the nearest level change.
   - 2 = Use angles (in case the spawns are facing the wrong way).
 
@@ -26,8 +26,8 @@ revive | Revive yourself
 CVar | Description
 --- | ---
 hud_file | Overrides player HUD elements. You can replace or add new HL25-style icon sets here. The file format matches the default `hud.txt` file. Example: `hud_file path/to/custom_hud.txt`
-include_cfg | Executes another map CFG. Use for porting large campaigns without duplicating cvars.
-mp_bigmap | Must be set to 1 for maps that are bigger than the +/-4096 HL grid. Otherwise many effects won't work. You'll know you need this when you see precache error boxes after shooting walls.
+include_cfg | Executes another map CFG. For porting large campaigns without duplicating cvars.
+mp_bigmap | Must be set to 1 for maps that are bigger than the +/-4096 HL grid. Otherwise many effects won't work. You'll know you need this when you see precache error boxes after shooting walls. Off by default to save precache slots.
 mp_blood_color_alien | Change the default color for alien blood ([engine palette index](https://github.com/wootguy/SC_AngelScript/wiki/Temporary-Entities#miscellaneous))
 mp_blood_color_human | Change the default color for human blood ([engine palette index](https://github.com/wootguy/SC_AngelScript/wiki/Temporary-Entities#miscellaneous))
 mp_blood_scale | Change the scale of blood effects
@@ -43,9 +43,9 @@ mp_mergemodels | Set to 1 to merge most item world models and reduce model preca
 mp_npcidletalk | Set to 0 to disable idle talking in monsters like OP4 grunts and scientists. Reduces precache count.
 mp_objectboost | Enables the incredibly broken and fun pushable physics from steam_legacy
 mp_one_pickup_per_player | Disables respawn on all weapons, ammo, and items. Each player can pickup the same item once. Dying and respawning resets the pickup limit for yourself.
-mp_soundvariety | Limits the variety of sounds per entity to reduce precache count. 3 = max of 3 sounds per action per monster. 10 is a good starting point to nerf the talking monsters. Then try 3, then 2. 1 will probably be annoying.
+mp_soundvariety | Limits sound variety to reduce precache count. 3 = max of 3 sounds per action per monster. 10 is a good starting point to nerf the talking monsters. Then try 3, then 2. 1 will probably be annoying.
 mp_startflashlight | Sets whether or not to start with a flashlight, and the starting battery level. Examples:<br>50 = start with 50% battery and a flashlight<br>0 = start with 0% battery and a flashlight.<br>-1 = start with 0% battery and NO flashlight.<br>-51 = start with 50% battery and NO flashlight
 mp_use_only_pickups | Forces all weapons, ammo, and items to be use-only
 mp_weaponhands | Sets the default weapon view model hands.<br>`op4` = Opposing Force hands<br>`bshift` = Blue Shift hands.
-sv_stepsize | Change how tall a stair can be for players/montsters to step up without jumping.
+sv_stepsize | Change how tall a stair can be for players/monsters to step up without jumping.
 weapon_hud_file | Globally change the default HUD path for a weapon. It works the same as setting a "custom sprite dir" on entities. Example: `weapon_hud_file my_map/weapon_shotgun` will set the default HUD file for `weapon_shotgun` to `sprites/my_map/weapon_shotgun.txt`
