@@ -50,8 +50,8 @@ New plugins don't show up in Visual Studio until you reconfigure CMake. To do th
 
 ## Tips
 
-- Don't use the `build_server_and_plugins` script while developing. It discards all local changes not pushed to github.
+- Don't use the `build_server_and_plugins` script while developing. It discards all local changes not pushed to git.
 - Change the startup project to the one you're actively working on. This way, building with F5 will pick up changes and build only what's needed to test that project.
-- ASAN is great for debugging memory corruption (crashes that make no sense or have corrupted stacks pointing to nowhere). Enable in the project setting `C/C++` -> `General` -> `Enable Address Sanitizer`. The server will run much slower so it's not something you want to have on normally.
+- ASAN is great for debugging memory corruption (crashes that make no sense or have corrupted stacks pointing to nowhere). Enable it by switching to the "Asan" solution configuration (also do this for ReHLDS). The server will run much slower so it's not something you want to have on normally.
 - Visual Studio can't debug the server and client at the same time. Create a new build folder and solution via CMake if you want to do that.
 - Use [Clumsy](https://jagt.github.io/clumsy/) to simulate bad network connections. This is essential for client prediction testing. Dropped packets can help troubleshoot bad client HUD initialization as well.
