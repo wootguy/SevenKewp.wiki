@@ -49,3 +49,16 @@ mp_use_only_pickups | Forces all weapons, ammo, and items to be use-only
 mp_weaponhands | Sets the default weapon view model hands.<br>`op4` = Opposing Force hands<br>`bshift` = Blue Shift hands.
 sv_stepsize | Change how tall a stair can be for players/monsters to step up without jumping.
 weapon_hud_file | Globally change the default HUD path for a weapon. It works the same as setting a "custom sprite dir" on entities. Example: `weapon_hud_file my_map/weapon_shotgun` will set the default HUD file for `weapon_shotgun` to `sprites/my_map/weapon_shotgun.txt`
+
+# Common Porting problems
+Extra edits are sometimes needed for compatibility with the vanilla HL client. Many of these issues are fixable in the custom client, but if I drop support for vanilla HL then both my server and this project die. Most players are not using the custom client, and a few are strongly opposed to ever using it. So, I fix the content rather than the client when possible.
+
+### game_text chains have broken fade or scan effects
+The vanilla HL client doesn't reset the text fade timer when a new message is received on the same channel. Change the channel on odd game_text entities in the chain to fix the scan-in effect (alternate 1-2-1-2).
+
+### Music is interrupted/restarted after cutscenes and respawning
+Convert music to an .mp3 file and use ambient_music instead. `stopsound` commands are sent to players to prevent stuttering mic audio during/after cutscenes and on respawn.
+
+### Balance is off and sven maps are too easy
+Half-Life doesn't have any built in [damage resistances](https://github.com/wootguy/ClassicModeDeluxe/blob/b38aec508bfab5b4cbeb8f1873585509fdc1bd41/skill_hl_normal.cfg#L4-L13). This means things die about 2-3x quicker.
+
