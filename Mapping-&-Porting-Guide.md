@@ -53,6 +53,8 @@ weapon_hud_file | Globally change the default HUD path for a weapon. It works th
 # Common Porting problems
 Extra edits are sometimes needed for compatibility with the vanilla HL client. Many of these issues are fixable in the custom client, but if I drop support for vanilla HL then both my server and this project die. Most players are not using the custom client, and a few are strongly opposed to ever using it. So, I fix the content rather than the client when possible.
 
+A conversion script handles most common problems such as audio formats and texture downscaling. See the [server setup](https://github.com/wootguy/SevenKewp/wiki/Server-Setup#installing-sven-co-op-maps) for basic instructions on how to use it.
+
 ### game_text chains have broken fade or scan effects
 The vanilla HL client doesn't reset the text fade timer when a new message is received on the same channel. Change the channel on odd game_text entities in the chain to fix the scan-in effect (alternate 1-2-1-2).
 
@@ -61,4 +63,7 @@ Convert music to an .mp3 file and use ambient_music instead. `stopsound` command
 
 ### Balance is off and sven maps are too easy
 Half-Life doesn't have any built in [damage resistances](https://github.com/wootguy/ClassicModeDeluxe/blob/b38aec508bfab5b4cbeb8f1873585509fdc1bd41/skill_hl_normal.cfg#L4-L13). This means things die about 2-3x quicker.
+
+### Weapon huds from sven don't work in Half-Life
+Use the [hud_create.py](https://github.com/wootguy/SevenKewp/blob/master/scripts/hud_create.py) script to generate HL25 compatible HUD files. It's meant to be used alongside the map conversion script, so place all map content next to it. Copy over valve/ sprite files as needed. It can generate both weapon hud files and custom system HUDs (health, armor, flashlight, etc.). You can test different sprite resolutions with the `hud_scale` cvar (or use the command menu options).
 
