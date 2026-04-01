@@ -53,9 +53,10 @@ Plugin paths in map cfg files start in `valve/plugins/maps/`.
 Sven Co-op maps often need converting before they can be used in Half-Life. Not doing this will result in crashes. This section is here mostly as a warning not to install maps directly. Good luck actually following this. I plan to publish all my ports and ripents later so that this isn't needed.
 
 1. Create a folder and copy `scripts/convert_map.py` to the new folder.
-2. Add modelguy, ripent, bspguy, and wadmaker to the same folder. modelguy and bspguy need to be built from source because the latest releases are missing features.
+2. Add [modelguy](https://github.com/wootguy/modelguy), ripent, [bspguy](https://github.com/wootguy/bspguy), [studiodec](https://github.com/wootguy/studiodec), studiomdl (Sven Co-op SDK), and [wadmaker](https://github.com/pwitvoet/wadmaker) to the same folder. modelguy and bspguy may need to be built from source for the latest porting features.
 3. Copy `resguy_default_content_hl.txt` [from resguy](https://github.com/wootguy/resguy/blob/master/config/resguy_default_content_hl.txt) to the folder, and rename it to `resguy_default_content.txt`
 1. Copy `skill.cfg` to the folder.
+1. Copy `sound/hlcoop/sentences.txt` to the folder, and rename it to `hlcoop_sentences.txt`
 1. Copy `titles.txt` from the latest version of Sven Co-op to the folder.
 4. Update `valve_path` in the script to point to your `Half-Life/valve` folder.
 5. Install imagemagick and ffmpeg. Make sure `magick` and `ffmpeg` are usable from the command-line.
