@@ -27,7 +27,7 @@ CVar | Description
 --- | ---
 hud_file | Overrides player HUD elements. You can replace or add new HL25-style icon sets here. The file format matches the default `hud.txt` file. Example: `hud_file path/to/custom_hud.txt`
 include_cfg | Executes another map CFG. For porting large campaigns without duplicating cvars.
-mp_bigmap | Must be set to 1 for maps that are bigger than the +/-4096 HL grid. Otherwise many effects won't work. You'll know you need this when you see precache error boxes after shooting walls. Off by default to save precache slots.
+mp_bigmap | Must be set to 1 for maps that are bigger than the +/-4096 HL grid. Otherwise many effects won't work. Off by default to save precache slots. `bigmap` effects are very expensive network-wise, so don't port a big map that has lots of action outside of the +/-4k grid, otherwise you'll be seeing a lot of `Reliable channel overflowed`.
 mp_blood_color_alien | Change the default color for alien blood ([engine palette index](https://github.com/wootguy/SC_AngelScript/wiki/Temporary-Entities#miscellaneous))
 mp_blood_color_human | Change the default color for human blood ([engine palette index](https://github.com/wootguy/SC_AngelScript/wiki/Temporary-Entities#miscellaneous))
 mp_blood_scale | Change the scale of blood effects
@@ -66,4 +66,10 @@ Half-Life doesn't have any built in [damage resistances](https://github.com/woot
 
 ### Weapon huds from sven don't work in Half-Life
 Use the [hud_create.py](https://github.com/wootguy/SevenKewp/blob/master/scripts/hud_create.py) script to generate HL25 compatible HUD files. It's meant to be used alongside the map conversion script, so place all map content next to it. Copy over valve/ sprite files as needed. It can generate both weapon hud files and custom system HUDs (health, armor, flashlight, etc.). You can test different sprite resolutions with the `hud_scale` cvar (or use the command menu options).
+
+### Not-precached boxes are spammed when shooting a wall in a certain area of the map
+Add `mp_bigmap 1` to the map CFG. Bullet decals and all other temporary entity effects are replaced with real entities when outside of the +/-4k world boundaries, so that vanilla HL players can see them.
+
+### Hunk_AllocName: failed on XXXXXX bytes
+Add `-heapsize 65536` to the server launch options. Large maps that use lots of custom content need this.
 
