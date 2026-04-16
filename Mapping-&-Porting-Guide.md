@@ -47,6 +47,7 @@ mp_soundvariety | Limits sound variety to reduce precache count. 3 = max of 3 so
 mp_startflashlight | Sets whether or not to start with a flashlight, and the starting battery level. Examples:<br>50 = start with 50% battery and a flashlight<br>0 = start with 0% battery and a flashlight.<br>-1 = start with 0% battery and NO flashlight.<br>-51 = start with 50% battery and NO flashlight
 mp_use_only_pickups | Forces all weapons, ammo, and items to be use-only
 mp_weaponhands | Sets the default weapon view model hands.<br>`op4` = Opposing Force hands<br>`bshift` = Blue Shift hands.
+sv_ledgesize | How high a ledge can be for a monster to jump down and attack.
 sv_stepsize | Change how tall a stair can be for players/monsters to step up without jumping.
 weapon_hud_file | Globally change the default HUD path for a weapon. It works the same as setting a "custom sprite dir" on entities. Example: `weapon_hud_file my_map/weapon_shotgun` will set the default HUD file for `weapon_shotgun` to `sprites/my_map/weapon_shotgun.txt`
 
