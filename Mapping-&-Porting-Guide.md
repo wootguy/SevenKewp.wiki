@@ -79,3 +79,6 @@ It gets stuck easily on nearby monsters. If it's bounding box intersects a monst
 
 ### trigger_push is too strong/weak compared to sven
 The physics for this entity is different in HL. Either tweak the push speed or sv_maxvelocity if there's a problem.
+
+### Lack of ledge grab feature from sven prevents a solo player from progressing
+Set sv_gravity to 780. Strangely, this has been enough to solve almost every case I've encountered. It's a small enough change that the average player won't notice. For very high ledges, you'll need to add/copy a func_wall to help them climb up. I'm not strongly opposed to adding the ledge grab feature, but it did enable some skips for older maps so I'm not certain it's an objective improvement. So far, 2-3 maps needed special edits, and 780 gravity was enough to fix 22 others (out of ~1600 bsps currently ported).
