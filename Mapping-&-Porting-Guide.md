@@ -74,3 +74,8 @@ Add `mp_bigmap 1` to the map CFG. Bullet decals and all other temporary entity e
 ### Hunk_AllocName: failed on XXXXXX bytes
 Add `-heapsize 65536` to the server launch options. Large maps that use lots of custom content need this.
 
+### func_tank* isn't moving/attacking
+It gets stuck easily on nearby monsters. If it's bounding box intersects a monster, it won't move at all. Things like monster_furniture can also cause this. Make the turret nonsolid if it's necessary for a monster to be touching it.
+
+### trigger_push is too strong/weak compared to sven
+The physics for this entity is different in HL. Either tweak the push speed or sv_maxvelocity if there's a problem.
