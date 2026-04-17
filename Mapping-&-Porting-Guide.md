@@ -87,4 +87,4 @@ Set sv_gravity to 780. Strangely, this has been enough to solve almost every cas
 Use the [port_uzi.py](https://github.com/wootguy/SevenKewp/blob/master/scripts/port_uzi.py) to convert uzi meshes and animations for mirrored rendering.
 
 ### Custom friendly models are the wrong color
-There are no friendly versions of models in this mod (hgruntf.mdl, islavef.mdl, etc.). Instead, skins are used to color friendlies differently. Decompile the friendly models and add their textures as a skin to the enemy model.
+There are no friendly versions of models in this mod (hgruntf.mdl, islavef.mdl, etc.). Instead, skins are used to recolor friendlies. This is done to save on precache slots. To fix coloring, decompile the friendly models and add their textures as a skin to the enemy model.
