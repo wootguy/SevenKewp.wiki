@@ -82,3 +82,9 @@ The physics for this entity is different in HL. Either tweak the push speed or s
 
 ### Lack of ledge grab feature from sven prevents a solo player from progressing
 Set sv_gravity to 780. Strangely, this has been enough to solve almost every case I've encountered. It's a small enough change that the average player won't notice. For very high ledges, you'll need to add/copy a func_wall to help them climb up. I'm not strongly opposed to adding the ledge grab feature, but it did enable some skips for older maps so I'm not certain it's an objective improvement. So far, 2-3 maps needed special edits, and 780 gravity was enough to fix 22 others (out of ~1600 bsps currently ported).
+
+### Custom Uzi model is broken (4 hands are visible)
+Use the [port_uzi.py](https://github.com/wootguy/SevenKewp/blob/master/scripts/port_uzi.py) to convert uzi meshes and animations for mirrored rendering.
+
+### Custom friendly models are the wrong color
+There are no friendly versions of models in this mod (hgruntf.mdl, islavef.mdl, etc.). Instead, skins are used to color friendlies differently. Decompile the friendly models and add their textures as a skin to the enemy model.
