@@ -7,7 +7,9 @@ CVar | Description
 --- | ---
 +commandmenu | Open the command menu. An easier way to use most of the commands listed here. Special options for updating and restarting the client are here.
 +thirdperson | Toggle thirdperson camera. Bind this to a key and hold it down to rotate the camera with the mouse and zoom in/out by scrolling. If you type `+thirdperson` in console then type `firstperson` to disable it, not `+thirdperson` again.
+cl_class | Select your weapon loadout. 0 = SevenKewp. 1 = Half-Life Deathmatch.
 cl_debug | Displays some internal state details for your client, such as position, orientation, and weapon state.
+cl_map_pmdls | Set to 0 to forbid maps from changing your player model for thematic purposes.
 cl_nametags | Controls player name tag display.<br>0 = Disable<br>1 = Enable<br>2 = X-Ray mode (tags shown through walls with a distance)
 cl_nametags_hp | Controls name tag health display.<br>0 = Disable<br>1 = Enable<br>2 = Show only HP without name
 cl_nametags_info | Controls where to display HP/AP details when looking at a player.<br>0 = in the usual entity info area<br>1 = above the player's name tag
