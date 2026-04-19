@@ -50,6 +50,7 @@ mp_use_only_pickups | Forces all weapons, ammo, and items to be use-only
 mp_weaponhands | Sets the default weapon view model hands.<br>`op4` = Opposing Force hands<br>`bshift` = Blue Shift hands.
 sv_ledgesize | How high a ledge can be for a monster to jump down and attack.
 sv_stepsize | Change how tall a stair can be for players/monsters to step up without jumping.
+sv_vis_test_limit | limits the amount of tests an entity can run to determine its visibility. This usually makes giant brush models visible everywhere in the map. Sometimes sprites are affected too. This greatly reduces CPU usage in some cases. Try values between 1000-8000 to troubleshoot. Set to 0 to disable.
 weapon_hud_file | Globally change the default HUD path for a weapon. It works the same as setting a "custom sprite dir" on entities. Example: `weapon_hud_file my_map/weapon_shotgun` will set the default HUD file for `weapon_shotgun` to `sprites/my_map/weapon_shotgun.txt`
 
 # Common Porting problems
