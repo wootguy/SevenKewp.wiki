@@ -90,3 +90,9 @@ Use the [port_uzi.py](https://github.com/wootguy/SevenKewp/blob/master/scripts/p
 
 ### Custom friendly models are the wrong color
 There are no friendly versions of models in this mod (hgruntf.mdl, islavef.mdl, etc.). Instead, skins are used to recolor friendlies. This is done to save on precache slots. To fix coloring, decompile the friendly models and add their textures as a skin to the enemy model.
+
+### Custom osprey model can't be hit by rockets
+Recompile it to match the mod version. The hitboxes and positioning are likely different. Hopefully it's just a retexture.
+
+### "Tried to link edict X without model" spammed in console
+This happens when there's a model precache overflow. You might test the map independently and not see this, then it happens on a live server because of plugins, or because more weapons are carried over in a map series (trigger_changelevel with keep_inventory enabled).
