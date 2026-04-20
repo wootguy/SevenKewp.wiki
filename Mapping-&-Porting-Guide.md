@@ -74,7 +74,7 @@ Use the [hud_create.py](https://github.com/wootguy/SevenKewp/blob/master/scripts
 Add `mp_bigmap 1` to the map CFG. Bullet decals and all other temporary entity effects are replaced with real entities when outside of the +/-4k world boundaries, so that vanilla HL players can see them.
 
 ### Hunk_AllocName: failed on XXXXXX bytes
-Add `-heapsize 65536` to the server launch options. Large maps that use lots of custom content need this.
+Add `-heapsize 65536` to the server launch options. Large maps that use lots of custom content need this. The max value is 131072.
 
 ### func_tank* isn't moving/attacking
 It gets stuck easily on nearby monsters. If it's bounding box intersects a monster, it won't move at all. Things like monster_furniture can also cause this. Make the turret nonsolid if it's necessary for a monster to be touching it.
