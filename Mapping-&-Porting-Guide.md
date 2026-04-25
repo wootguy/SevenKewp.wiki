@@ -96,3 +96,8 @@ Recompile it to match the mod version. The hitboxes and positioning are likely d
 
 ### "Tried to link edict X without model" spammed in console
 This happens when there's a model precache overflow. You might test the map independently and not see this, then it happens on a live server because of plugins, or because more weapons are carried over in a map series (trigger_changelevel with keep_inventory enabled).
+
+### Simple entity setups which work in sven don't work in SevenKewp.
+If it's not a bug in the SevenKewp entity, then it's probably related to how entities are ordered in SevenKewp. A new cvar `mp_edictsorting` will cause the active entity list to be in reverse order most of the time. This breaks setups where entities only look for the first entity with a given name in the list, when there are multiple possibilities. Try setting `mp_edictsorting 0` if the entities themselves look fine.
+
+Edict sorting is normally enabled so that non-networked entities can be moved to higher indexes in the edict list. This frees up edict slots which are very low for vanilla HL players, especially those on the legacy engine (1365 for legacy, 1665 for HL25, 8192 for sven).
