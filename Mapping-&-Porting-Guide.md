@@ -101,3 +101,10 @@ This happens when there's a model precache overflow. You might test the map inde
 If it's not a bug in the SevenKewp entity, then it's probably related to how entities are ordered in SevenKewp. A new cvar `mp_edictsorting` will cause the active entity list to be in reverse order most of the time. This breaks setups where entities only look for the first entity with a given name in the list, when there are multiple possibilities. Try setting `mp_edictsorting 0` if the entities themselves look fine.
 
 Edict sorting is normally enabled so that non-networked entities can be moved to higher indexes in the edict list. This frees up edict slots which are very low for vanilla HL players, especially those on the legacy engine (1365 for legacy, 1665 for HL25, 8192 for sven).
+
+### Client crashes with no error
+Possible causes:
+- A model texture has more than 512x512 pixels
+- A model is missing an external sequence model (xxxxx01.mdl)
+- A WAV file has bad/inverted cue points
+- Something is wrong with a BSP model that uses a !water texture
