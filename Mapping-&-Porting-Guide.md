@@ -15,7 +15,7 @@ Cheat commands useful for testing maps. The big 3 are `god`, `noclip`, and `impu
 Command | Description
 --- | ---
 instakill | All your weapons do a million damage.
-nodes | Toggles node graph visibility. Different colored lines represent each hull path.<br>Pink = HULL 2 monsters and smaller can pass.<br>Blue = HULL 1 monsters and smaller can pass.<br>Orange = HULL 3 npcs can pass.<br>Yellow = Flying monsters only.
+nodes | Toggles node graph visibility. Different colored lines represent each hull path.<br>Pink = HULL 2 monsters and smaller can pass.<br>Blue = HULL 1 monsters and smaller can pass.<br>Orange = HULL 3 npcs can pass.<br>Yellow = Flying monsters only.<br>Thick line = An entity blocks the path (door).
 revive | Revive yourself
 strip | Remove your weapons
 trigger | Trigger something in front of you. Or, type in an entity name after this to trigger a targetname.
