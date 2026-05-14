@@ -8,6 +8,8 @@ Most Sven Co-op entities and settings are implemented. Below are some mapping fe
 - `info_landmark` has new spawnflags for creating spawn points to speed up map porting.
   - 1 = Create spawn points on the floor, oriented away from the nearest level change.
   - 2 = Use angles (in case the spawns are facing the wrong way).
+- `env_rain` creates rain conveyors automatically in outdoor areas. [See Demo](https://www.youtube.com/watch?v=n7CcZTkufaY&t=3492s)
+  - `spawnflags 1` = Rain starts disabled. Triggering toggles rain on/off.
 
 # Client commmands
 Cheat commands useful for testing maps. The big 3 are `god`, `noclip`, and `impulse 101` for all weapons. You don't use the `cl_` versions here.
