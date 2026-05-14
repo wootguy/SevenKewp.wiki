@@ -57,6 +57,26 @@ sv_stepsize | Change how tall a stair can be for players/monsters to step up wit
 sv_vis_test_limit | limits the amount of tests an entity can run to determine its visibility. This usually makes giant brush models visible everywhere in the map. Sometimes sprites are affected too. This greatly reduces CPU usage in some cases. Try values between 1000-8000 to troubleshoot. Set to 0 to disable.
 weapon_hud_file | Globally change the default HUD path for a weapon. It works the same as setting a "custom sprite dir" on entities. Example: `weapon_hud_file my_map/weapon_shotgun` will set the default HUD file for `weapon_shotgun` to `sprites/my_map/weapon_shotgun.txt`
 
+# The Nerfer
+
+I'm irritated by maps that add respawning monsters or increase monster HP for no good reason. Two new cvars were created to undo those changes across all maps. These aren't cvars I think mappers should be touching, but here's how they work.
+
+CVar | Description
+--- | ---
+mp_bulletsponges| 0 = Never allow increased monster health.<br>1 = Always allow increased monster health.<br>2 = Allow increased monster health if there is a "good" reason for it (custom model, death trigger, osprey/apache with a targetname, glow effect, or 90000+ HP)
+mp_maxmonsterrespawns | -1 = Allow monsters to respawn infinite times<br>0 = Never allow respawning monsters.<br> N = Allow monsters to respawn up to `N` times.
+
+My defaults are `mp_bulletsponges 2` and `mp_maxmonsterrespawns 1`. Special exceptions are made for maps like `svencooprpg` where infinite monster respawns are a gimmick and can be stopped by destroying the spawner.
+
+<details>
+  <summary>More thoughts</summary>
+  
+  Attempting to balance maps via monster health and respawns is a fool's errand. Even if you subjectively succeed, it's just that one map that's balanced now. What about the other 3000? The server op should be handling this job, not every map author with their own preferences.
+
+A minimum/maximum player limit set for each map could work too. 10x monster HP is actually fine if there are 30 players. When that's implemented, the nerfing stuff might go away. That would create a new problem though, where mappers/porters are upset that their map never comes up due to the minimum player limit. As a player I think that could be more fun though. On the rare days where there's a full server, I'm thinking "wow there's X players we should be playing Y map, and we finally have enough players for Z map!" ...and then the resident evil map comes up. Or some other slow map filled with cutscenes.
+  
+</details>
+
 # Common Porting problems
 Extra edits are sometimes needed for compatibility with the vanilla HL client. Many of these issues are fixable in the custom client, but if I drop support for vanilla HL then both my server and this project die. Most players are not using the custom client, and a few are strongly opposed to ever using it. So, I fix the content rather than the client when possible.
 
