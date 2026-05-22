@@ -1,6 +1,6 @@
 When players ask how to make a map for this mod, I usually tell them to make a map for sven and we'll test it on my server. It's [too complicated](https://github.com/wootguy/SevenKewp/wiki/Server-Setup) to set up a local server to test things currently.
 
-Most Sven Co-op entities and settings are implemented. Below are some mapping features unique to this mod. See [this guide](https://github.com/wootguy/bspguy/wiki/Porting-Sven-Co%E2%80%90op-Maps-to-Half%E2%80%90Life) to learn how run modern sven maps in HL without crashing. See [this guide](https://github.com/wootguy/SevenKewp/wiki/Mapping-&-Porting-Guide) for solutions to common entity and gameplay problems.
+Most Sven Co-op entities and settings are implemented. Below are some mapping features unique to this mod. See [this guide](https://github.com/wootguy/bspguy/wiki/Porting-Sven-Co%E2%80%90op-Maps-to-Half%E2%80%90Life) to learn how run modern sven maps in HL without crashing. See [this guide](https://github.com/wootguy/SevenKewp/wiki/Common-Porting-Problems) for solutions to common entity and gameplay problems.
 
 # New mapping features
 - Global sound/model replacement files can replace everything. Player movement sounds, default weapon sounds/effects, HUD selection sounds, etc. Stop adding weapon sounds to view model animations.
