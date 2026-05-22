@@ -1,4 +1,3 @@
-# Common Porting problems
 Extra edits are sometimes needed for compatibility with the vanilla HL client. Many of these issues are fixable in the custom client, but if I drop support for vanilla HL then both my server and this project die. Most players are not using the custom client, and a few are strongly opposed to ever using it. So, I fix the content rather than the client when possible.
 
 A conversion script handles most common problems such as audio formats and texture downscaling. See the [server setup](https://github.com/wootguy/SevenKewp/wiki/Server-Setup#installing-sven-co-op-maps) for basic instructions on how to use it.
