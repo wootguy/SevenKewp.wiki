@@ -1,5 +1,13 @@
 A new weapon system in this mod can create new weapons without a client update, without introducing input lag, and without breaking lag compensation. This is done through config files that define the attributes and event-based behavior for the weapon. It is more limiting than a scripting system, but easier to for newbies to get started with. No coding experience is required.
 
+# Config format
+
+Configs follow the [INI file format](https://en.wikipedia.org/wiki/INI_file). Here's an [example weapon config](https://github.com/wootguy/SevenKewp_data/blob/a4b5358d40aec7beabb516f2c1a8ae51147e1608/weapons/weapon_eagle.txt) and an [example ammo config](https://github.com/wootguy/SevenKewp_data/blob/a4b5358d40aec7beabb516f2c1a8ae51147e1608/weapons/ammo_556.txt). Comments begin with `;` or `//` or `#` and are ignored by the weapon parser. For explanations of each section and attribute, see these guides:
+
+[Custom Weapon Attributes](https://github.com/wootguy/SevenKewp/wiki/Custom-Weapon-Attributes)  
+[Custom Weapon Events](https://github.com/wootguy/SevenKewp/wiki/Custom-Weapon-Events)  
+[Custom Ammo Attributes](https://github.com/wootguy/SevenKewp/wiki/Custom-Ammo-Attributes) 
+
 # Creating a new weapon
 
 To create a new weapon, add a new .txt file to the `valve_downloads/weapons/` folder and register it in the map CFG. The following CFG line will register a weapon using the config at `weapons/my_map/weapon_big.txt`.
@@ -14,16 +22,6 @@ When you've finished the weapon, use the `dumpwepcfg` command to create a nicely
 
 # Creating a new ammo entity
 Ammo entities are much simpler than weapons. They are registered with the `custom_ammo` CFG command, which works the same as `custom_weapon` command. The config layout is the same as custom weapon configs.
-
-# Config format
-
-Configs are in the INI format and are usually organized by action (`Primary attack`, `Secondary attack`, `Reload`). Here's an [example weapon config](https://github.com/wootguy/SevenKewp_data/blob/a4b5358d40aec7beabb516f2c1a8ae51147e1608/weapons/weapon_eagle.txt) and an [example ammo config](https://github.com/wootguy/SevenKewp_data/blob/a4b5358d40aec7beabb516f2c1a8ae51147e1608/weapons/ammo_556.txt). Comments can begin with `;` or `//` or `#`. Commented text is ignored by the weapon parser.
-
-For explanations of each section and attribute, see these guides:
-
-[Custom Weapon Attributes](https://github.com/wootguy/SevenKewp/wiki/Custom-Weapon-Attributes)  
-[Custom Weapon Events](https://github.com/wootguy/SevenKewp/wiki/Custom-Weapon-Events)  
-[Custom Ammo Attributes](https://github.com/wootguy/SevenKewp/wiki/Custom-Ammo-Attributes) 
 
 # Replacing a stock weapon with a custom version
 
