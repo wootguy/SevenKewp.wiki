@@ -1,4 +1,4 @@
-Valid event types used as the 3rd component of an event section header. See the [events wiki](https://github.com/wootguy/SevenKewp/wiki/Custom-Weapon-Events) for more info.
+Valid event types used as the 3rd component of an event section header. See the [events wiki](https://github.com/wootguy/SevenKewp/wiki/Custom-Weapon-Events) for more info. See the [Attribute Types](https://github.com/wootguy/SevenKewp/wiki/Custom-Weapon-Attribute-Types) wiki for explanations of the `Type` values.
 
 # `sound`
 Play a sound that everyone can hear. The sound is emitted from the player, which means other sounds may be interrupted depending on the channel you pick. 
