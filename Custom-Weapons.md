@@ -47,5 +47,5 @@ hl_weapon_remap weapon_9mmhandgun weapon_good_glock
 Weapon data is sent to clients on demand, meaning you can edit weapon behavior live, even if the weapon is being used by a player. An example of this is a [weapon that has a silencer attachment](https://github.com/wootguy/HLCMapPlugins/blob/01c1731c633259a4d33fe0aa3a49395426328211/io/weapon_p228sil.cpp). You could add update the sounds, accuracy, recoil, etc. when the silencer is added. Or maybe you want an experience mod where the fire rate and reload speed increases with your power level.
 
 This and other server-side logic can be added by creating a subclass of `CWeaponCustom` for your weapon. Register the weapon using the classname override like so:  
-`custom_weapon my_map/my_good_weapon my_good_weapon`  
-and then link your C++ class to the `my_good_weapon` classname. Check the virtual methods in [CWeaponCustom.h](https://github.com/wootguy/SevenKewp/blob/4c74b64bbfa8b1c5212bce5486fb1db5e9e16bde/dlls/weapon/CWeaponCustom.h#L111-L136) to see where you can inject your custom logic.
+`custom_weapon my_map/weapon_good weapon_good`  
+and then link your C++ class to the `weapon_good` classname. Check the virtual methods in [CWeaponCustom.h](https://github.com/wootguy/SevenKewp/blob/4c74b64bbfa8b1c5212bce5486fb1db5e9e16bde/dlls/weapon/CWeaponCustom.h#L111-L136) to see where you can inject your custom logic.
