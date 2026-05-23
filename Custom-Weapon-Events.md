@@ -40,3 +40,10 @@ zoom_out | Trigger when deactivating the scope.
 impact_primary_any<br>impact_secondary_any<br>impact_tertiary_any<br>impact_primary_alt_any | Trigger when a bullet/projectile/beam impacts anything. The event position is set to the point of impact.
 impact_primary_world<br>impact_secondary_world<br>impact_tertiary_world<br>impact_primary_alt_world | Trigger when a bullet/projectile/beam impacts the world. The event position is set to the point of impact.
 impact_primary_monster<br>impact_secondary_monster<br>impact_tertiary_monster<br>impact_primary_alt_monster | Trigger when a bullet/projectile/beam impacts a monster. The event position is set to the point of impact.
+
+# Event Delay
+All events share this attribute. It won't be included in the event type tables. Think of it as an extended definition of the event condition.
+
+Attribute | Type | Default | Description
+--- | --- | --- | ---
+delay | time | 0ms | Time to wait before triggering the event.
