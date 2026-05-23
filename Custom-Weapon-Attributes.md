@@ -1,6 +1,6 @@
 Weapon attributes define basic weapon/entity appearance and behaviors. Attributes are grouped into sections. Each section can appear only once in the config file unless stated otherwise. See [Attribute Types](https://github.com/wootguy/SevenKewp/wiki/Custom-Weapon-Attribute-Types) for explanations of the `Type` values.
 
-# `[General]`
+# `[general]`
 This section is required to register the weapon.
 
 Attribute | Type | Default | Description
