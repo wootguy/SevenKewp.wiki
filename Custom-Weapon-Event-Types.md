@@ -15,7 +15,7 @@ volume | float | 1.0 | sound volume (0.0 - 1.0). 1.0 = 100%.
 attenuation | float | 2.0 | How quickly the volume fades with distance. Common values:<br>`0` = No volume fade.<br>`0.8` = Attack sounds.<br>`2.0` = Local sounds (reloading).
 pitch_min | integer | 100 | Minimum value for pitch randomization.
 pitch_max | integer | 100 | Maximum value for pitch randomization.
-distant_sound | string | none | Stock distant sound effect to play. For player who are on the other side of the map. Valid values:<br>`none` = No distant sound.<br>`distant_9mm` = Light tapping noise.<br>`distant_357` = Deeper tap.<br>`distant_556` = Deep tap / small explosion<br>`distant_boom` = Big explosion.
+distant_sound | string | none | A muffled gunshot noise for players on the other side of the map. Valid values:<br>`none` = No distant sound.<br>`distant_9mm` = Light tapping noise.<br>`distant_357` = Deeper tap.<br>`distant_556` = Deep tap / small explosion.<br>`distant_boom` = Big explosion.
 
 <br>
 
