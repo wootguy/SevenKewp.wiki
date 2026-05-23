@@ -12,7 +12,7 @@ If you do manage to create or port a map, tell me and we'll test it on [my serve
 
 As a Sven Co-op mapper, the lower limits in Half-Life will be harder to deal with. The biggest pains are the lower model and Alloc Block limits. Use func_detail when possible and merge models into one to save on model slots. Scale up textures to reduce the Alloc Block count. The 8192 world leaf limit can also be a problem, but you need tons of world details to exceed that (io_v1, crystal_mission_1). The +/-4k world boundary is a somewhat soft limit, but players who don't use the custom client will thank you for not exceeding that (combat effects look proper, less net data, player sprays work). 
 
-The FGD for this mod can be downloaded here: [hlcoop.fgd](https://github.com/wootguy/SevenKewp_data/blob/master/hlcoop.fgd)
+The FGD for this mod can be downloaded here: [hlcoop.fgd](https://github.com/wootguy/SevenKewp_data/blob/master/hlcoop.fgd). Use it together with the `sven-coop.fgd` or `half-life.fgd`.
 
 # New mapping features
 - Global sound/model replacement files can replace everything. Player movement sounds, default weapon sounds/effects, HUD selection sounds, etc. Stop adding weapon sounds to view model animations.
