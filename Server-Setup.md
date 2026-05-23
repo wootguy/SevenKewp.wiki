@@ -66,3 +66,6 @@ Sven Co-op maps often need converting before they can be used in Half-Life. Not 
 Maps made for Sven Co-op 5.x often need special attention (map moving/splitting to fit in the +/-4096 grid, texture resizing, etc.). [bspguy](https://github.com/wootguy/bspguy) has porting tools to help with this.
 
 So far, I've had the only server hosting sven maps so I don't bother renaming files that the script modifies. That's a horrible practice and will cause crashes once other server ops start hosting without reading this section.
+
+# Server configuration
+See the [Server Settings](https://github.com/wootguy/SevenKewp/wiki/Server-Settings) wiki for configuration unique to this mod.
