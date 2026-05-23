@@ -1,7 +1,7 @@
 Valid event types used as the 3rd component of an event section header. See the [events wiki](https://github.com/wootguy/SevenKewp/wiki/Custom-Weapon-Events) for more info. See the [Attribute Types](https://github.com/wootguy/SevenKewp/wiki/Custom-Weapon-Attribute-Types) wiki for explanations of the `Type` values.
 
 # `sound`
-Play a sound that everyone can hear. The sound is emitted from the player, which means other sounds may be interrupted depending on the channel you pick. 
+Play a sound that everyone can hear. The sound is emitted from the player, which means other player sounds may be interrupted depending on the channel you pick. 
 
 If you don't configure anything except `volume` and a single `sound` path then the event data will be much smaller. The defaults are set up for local weapon sounds, and should be used when converting model animation events to config events. Converting model events is recommended so that other players can hear them, and you if in thirdperson mode. Plus, model events are buggy and sometimes trigger multiple times and overlap.
 
@@ -122,7 +122,7 @@ impact_sprite_color | RGBA | 0 0 0 0 | Color of the impact sprite.
 
 <br>
 
-# `Projectile`
+# `projectile`
 
 Shoot a slow-moving physics-based projectile. Not predicted by clients. This is here for the simple cases. You might want to code up something custom instead, and just use this event to spawn the projectile.
 
