@@ -2,13 +2,13 @@ A new weapon system in this mod can create new weapons without a client update, 
 
 # Creating a new weapon
 
-To create a new weapon, add a new .txt file to the `valve_downloads/weapons/` folder and register in the map CFG. The following CFG line will register a weapon using the config at `weapons/my_map/my_new_weapon.txt`.
+To create a new weapon, add a new .txt file to the `valve_downloads/weapons/` folder and register it in the map CFG. The following CFG line will register a weapon using the config at `weapons/my_map/weapon_big.txt`.
 
-`custom_weapon my_map/my_new_weapon`
+`custom_weapon my_map/weapon_big`
 
-You can then add a `my_new_weapon` entity somewhere in the map or add it to the map CFG equipment. You'll probably want to start by copying settings from an existing config so that the weapon is registered without errors, then edit it from there. Only the `[general]` section is required.
+You can then add a `weapon_big` entity somewhere in the map or add it to the map CFG equipment. You'll probably want to start by copying settings from an existing config so that the weapon is registered without errors, then edit it from there. Only the `[general]` section is required.
 
-After creating a new weapon config and loading it into a map, type in the `autoreloadweps` command in your client console. This will automatically scan all loaded weapon configs for updates and refresh your settings live. No need to restart the server or rejoin. Just type in new settings and watch how the weapon changes. If you want to reload the configs manually then type in `reloadweps` instead.
+After creating a new weapon config and loading it into a map, type in the `autoreloadweps` command in your client console. This will automatically scan all loaded weapon configs for updates and refresh your settings live. No need to restart the server or rejoin (unless you added new models or sounds that aren't precached yet). If you want to reload the configs manually then type in `reloadweps` instead.
 
 # Config format
 
