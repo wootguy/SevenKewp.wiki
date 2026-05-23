@@ -2,15 +2,15 @@ Custom Weapons can be created two ways. The classic method is to create a new su
 
 A new weapon system in this mod can create new weapons without a client update, without introducing input lag, and without breaking lag compensation. This is done through config files that define the attributes and event-based behavior for the weapon. It is more limiting than a scripting system, but easier to for newbies to get started with. No mapping or coding experience is required.
 
-Weapon data is sent to clients on demand, meaning you can edit weapon behavior live, even if the weapon is being used by a player. An example of this is a weapon that has a silencer attachment. You could add an event that updates the sounds, accuracy, recoil, etc. when the silencer is added. Or maybe you want an experience mod where the fire rate and reload speed increases with your power level.
+Weapon data is sent to clients on demand, meaning you can edit weapon behavior live, even if the weapon is being used by a player. An example of this is a [weapon that has a silencer attachment](https://github.com/wootguy/HLCMapPlugins/blob/01c1731c633259a4d33fe0aa3a49395426328211/io/weapon_p228sil.cpp). You could add update the sounds, accuracy, recoil, etc. when the silencer is added. Or maybe you want an experience mod where the fire rate and reload speed increases with your power level.
 
 # Creating a new weapon
 
-To create a new weapon, add a new .txt file to the `valve_downloads/weapons/` folder and register in the map CFG via `custom_weapon`. The following CFG line will register a weapon using the config at `weapons/my_map/my_new_weapon.txt`.
+To create a new weapon, add a new .txt file to the `valve_downloads/weapons/` folder and register in the map CFG. The following CFG line will register a weapon using the config at `weapons/my_map/my_new_weapon.txt`.
 
 `custom_weapon my_map/my_new_weapon`
 
-You can then add a `my_new_weapon` entity somewhere in the map or add it to the map CFG equipment. You'll probably want to start by copying settings from an existing config so that the weapon is registered without errors, then edit it from there. Only the `[General]` section is required.
+You can then add a `my_new_weapon` entity somewhere in the map or add it to the map CFG equipment. You'll probably want to start by copying settings from an existing config so that the weapon is registered without errors, then edit it from there. Only the `[general]` section is required.
 
 After creating a new weapon config and loading it into a map, type in the `autoreloadweps` command in your client console. This will automatically scan all loaded weapon configs for updates and refresh your settings live. No need to restart the server or rejoin. Just type in new settings and watch how the weapon changes. If you want to reload the configs manually then type in `reloadweps` instead.
 
