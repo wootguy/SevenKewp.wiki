@@ -96,7 +96,7 @@ Shoot a laser beam.
 
 Attribute | Type | Default | Description
 --- | --- | --- | ---
-flags | List of flags | | Valid flags:<br>`spiral` = Spiral beam effect (egon).<br>`opaque` = Disable beam transparency.<br>`fade_in` = Beam is more transparent near the weapon.<br>`fade_out` Beam is more transparent near the impact point.
+flags | List of flags | | Valid flags:<br>`spiral` = Spiral beam effect (egon).<br>`opaque` = Disable beam transparency.<br>`fade_in` = Beam is more transparent near the weapon.<br>`fade_out` = Beam is more transparent near the impact point.
 attachment | integer | 0 | Model attachment to draw the beam from. This is used for both the first-person and third-person models.
 sprite | string | | Path to a sprite to draw the beam with.
 life | time | 0ms | How long to display the beam. 0 = Constant beam (egon behavior).
@@ -128,14 +128,14 @@ Shoot a slow-moving physics-based projectile. Not predicted by clients. This is 
 
 Attribute | Type | Default | Description
 --- | --- | --- | ---
-type | string | | Type of projectile to spawn. Valid values:<Br>`ar_grenade` = 9mmAR grenade.<br>`banana_bomb` = Banana bomb from Sven Co-op.<br>`crossbow_bolt` = Crossbow bolt.<br>`displacer_portal` = Displacer portal.<br>`hand_grenade` = Hand grenade.<br>`Hornet` = Alien hornet. (unimplemented)<br>`hvr` = Apache rocket. (unimplemented)<br>`mortar` = Mortar.<br>`rpg` = Player rocket.<br>`shock_beam` = Shock rifle beam. (unimplemented)<br>`weapon` = Throw the active weapon. (unimplemented)<br>`tripmine` = Place a tripmine. (unimplemented)<br>`other` = Other entity, specified with `entity_class`.<br>`custom` = Same as `other` but with more config options.
+type | string | | Type of projectile to spawn. Valid values:<Br>`ar_grenade` = 9mmAR grenade.<br>`banana_bomb` = Banana bomb from Sven Co-op. (unimplemented)<br>`crossbow_bolt` = Crossbow bolt.<br>`displacer_portal` = Displacer portal.<br>`hand_grenade` = Hand grenade.<br>`Hornet` = Alien hornet. (unimplemented)<br>`hvr` = Apache rocket. (unimplemented)<br>`mortar` = Mortar.<br>`rpg` = Player rocket.<br>`shock_beam` = Shock rifle beam. (unimplemented)<br>`weapon` = Throw the active weapon. (unimplemented)<br>`tripmine` = Place a tripmine. (unimplemented)<br>`other` = Other entity, specified with `entity_class`.<br>`custom` = Same as `other` but with more config options.
 entity_class | string | | classname of the entity to spawn. This can be a built-in entity or something new you've coded.
 flags | List of flags | | Valid flags:<br>`no_bubbles` = Don't create a bubble trail when moving through water.<br>`static_angles` = Don't automatically orient the projectile to face the direction it's moving.<br>`is_hook` = Projectile is a hook attached to the player (grapple weapon). Unimplemented.
 accuracy | float | 0.00 | Accuracy of the projectile.
 hit_world_action | string | impact | What to do when impacting the world. Valid values:<br>`impact` = Destroy the projectile.<br>`bounce` = Bounce away from the surface.<br>`attach` = Stick to the surface.
-hit_monster_action | string | impact | What to do when impacting the world. See `hit_world_action` for valid values.
+hit_monster_action | string | impact | What to do when impacting a monster. See `hit_world_action` for valid values.
 speed | integer | 0 | How fast the projectile moves when spawned.
-life | time | 0ms | How long the projectile lives before being deleted. 0 = infinite.
+life | time | 0ms | How long the projectile lives before despawning. 0 = infinite.
 elasticity | float | 0.00 | How bouncy the the projectile is. 1 = No velocity lost when bouncing. 0.5 = Half velocity lost.
 gravity | float | 0.00 | Percentage of gravity to apply to the projectile. 1 = 100%.
 air_friction | float | 0.00 | How much velocity is lost per tick when traveling through air.
@@ -153,8 +153,8 @@ angular_velocity | vector | 0 0 0 | Spin speed of the projectile (vertical, hori
 offset | vector | 0 0 0 | Projectile offset relative to player head position.
 player_vel_inf | vector | 0 0 0 | How much player velocity is added to the projectile velocity, given in right, up, and forward percentage. 1.0 = 100%.
 follow_mode | string | | Unimplemented.
-follow_radius | float | | Unimplemented.
-follow_time | vector | | Unimplemented.
+follow_radius | float | 0 | Unimplemented.
+follow_time | vector | 0 0 0 | Unimplemented.
 trail_sprite | string | | Path to sprite to use as a beam trail.
 trail_life | time | 0ms | Time before a trail section fades out, or the length of the trail.
 trail_width | integer | 0 | Width of the trail beam (0-255).
@@ -268,7 +268,7 @@ flags | List of flags | | Valid flags:<br>`particles` = Display gunshot particle
 <br>
 
 # `user_defined`
-A server-side event that you implement in your own code. This event merely passes parameters to the function that you to implement.
+A server-side event that you implement in your own code. This event merely passes parameters to your `CustomServerEvent()` override.
 
 Attribute | Type | Default | Description
 --- | --- | --- | ---
