@@ -10,14 +10,18 @@ You can then add a `weapon_big` entity somewhere in the map or add it to the map
 
 After creating a new weapon config and loading it into a map, type in the `autoreloadweps` command in your client console. This will automatically scan all loaded weapon configs for updates and refresh your settings live. No need to restart the server or rejoin (unless you added new models or sounds that aren't precached yet). If you want to reload the configs manually then type in `reloadweps` instead.
 
+# Creating a new ammo entity
+Ammo entities are much simpler than weapons. They are registered with the `custom_ammo` CFG command, which works the same as `custom_weapon` command. The config layout is the same as custom weapon configs.
+
 # Config format
 
-Configs are in the INI format and are usually organized by action (`Primary attack`, `Secondary attack`, `Reload`). Here's an [example config](https://github.com/wootguy/SevenKewp_data/blob/a4b5358d40aec7beabb516f2c1a8ae51147e1608/weapons/weapon_eagle.txt). Comments can begin with `;` or `//` or `#`. Commented text is ignored by the weapon parser.
+Configs are in the INI format and are usually organized by action (`Primary attack`, `Secondary attack`, `Reload`). Here's an [example weapon config](https://github.com/wootguy/SevenKewp_data/blob/a4b5358d40aec7beabb516f2c1a8ae51147e1608/weapons/weapon_eagle.txt) and an [example ammo config](https://github.com/wootguy/SevenKewp_data/blob/a4b5358d40aec7beabb516f2c1a8ae51147e1608/weapons/ammo_556.txt). Comments can begin with `;` or `//` or `#`. Commented text is ignored by the weapon parser.
 
 For explanations of each section and attribute, see these guides:
 
 [Custom Weapon Attributes](https://github.com/wootguy/SevenKewp/wiki/Custom-Weapon-Attributes)  
-[Custom Weapon Events](https://github.com/wootguy/SevenKewp/wiki/Custom-Weapon-Events)
+[Custom Weapon Events](https://github.com/wootguy/SevenKewp/wiki/Custom-Weapon-Events)  
+[Custom Ammo Attributes](https://github.com/wootguy/SevenKewp/wiki/Custom-Ammo-Attributes) 
 
 # Replacing a stock weapon with a custom version
 
@@ -40,6 +44,14 @@ custom_weapon my_map/weapon_good_glock weapon_good_glock
 custom_weapon_alias weapon_good_glock weapon_9mmhandgun
 entity_remap weapon_9mmhandgun weapon_good_glock
 hl_weapon_remap weapon_9mmhandgun weapon_good_glock
+```
+
+## Replacing a stock ammo entity with a custom version
+
+Replacing stock ammo entities is simpler because all of them are config-based. There's no need for the `entity_remap` or `hl_weapon_remap` commands. These two CFG commands are enough to replace `ammo_357` with `ammo_50cow`:
+```
+custom_ammo my_map/ammo_50cow
+custom_ammo_alias ammo_50cow ammo_357
 ```
 
 # Advanced usage
