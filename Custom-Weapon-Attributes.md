@@ -84,7 +84,7 @@ Attribute | Type | Default | Description
 deploy_anim | integer | 0 | Animation played by the opposite hand when activating akimbo mode, and when finishing a reload for one hand.
 deploy_time | integer | 0 | Time before you can shoot when activating akimbo mode, or after a reload for one hand has finished.
 akimbo_deploy_anim | integer | 0 | Animation to play for both hands when deploying the weapon with akimbo mode active.
-akimbo_deploy_time | integer | 0ms | Time before you can shoot when deploying in akimbo mode.
+akimbo_deploy_time | time | 0ms | Time before you can shoot when deploying in akimbo mode.
 holster_anim | integer | 0 | Animation played for the opposite hand before beginning a reload for one hand.
 holster_time | time | 0ms | Duration of the holster animation. Delays one-handed reload and toggling akimbo mode.
 accuracy | float | 0 | Degrees of accuracy while akimbo mode is active. Crosshair only.
@@ -117,7 +117,14 @@ cooldown | time | 0ms | Time to wait before you can attack again.
 cooldown_fail | time | 0ms | Time to wait before you can attack again, after failing an attack (underwater, no ammo).
 accuracy | float | 0 | Degrees of accuracy for the crosshair.
 empty_sound | string | weapons/357_cock.wav | Sound played when trying to attack without enough ammo.
+
+## Charged attacks
+The following attributes are for charged attacks. These are for weapons like the minigun or gauss that need you to hold the attack button down before the attack begins.
+
+Attribute | Type | Default | Description
+--- | --- | --- | ---
 charge_mode | string | none | Controls how the weapon charges up for an attack. Valid values:<br>`none` = Attack does not need to charge up.<br>`constant_fire` = Fire constantly after chargeup finishes, and until the attack button is released (minigun behavior).<br>`single_fire` = Fire a single shot when charged up, then charge down.<br>`single_fire_cancellable` = Fire a single shot when charged up, then charge down. The attack can be cancelled if the attack key was released before the charge up finished.<br>`single_fire_on_release` = Fire a single shot when the player releases the attack button (gauss behavior).
+charge_time | time | 0ms | Time to charge before an attack can begin.
 charge_ammo_mode | string | spend_on_attack | How to spend ammo while charging up the attack. Valid values:<br>`spend_on_attack` = Spend ammo when attacking (minigun behavior).<br>`spend_during_chargeup` = Spend ammo gradually as the attack charges up (gauss behavior).
 overcharge_mode | string | cancel | What to do when overcharged. Valid values:<br>`cancel` = Cancel the attack.<br>`continue` = Allow the attack and/or continue charging.
 charge_flags | List of flags |  | Valid flags:<br>`scale_damage` = Attack charge progress scales damage values in events (gauss behavior).<br>`scale_kickback` = Attack charge progress scales kickback events (gauss behavior).
