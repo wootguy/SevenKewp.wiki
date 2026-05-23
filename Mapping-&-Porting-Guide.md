@@ -4,16 +4,10 @@ Most Sven Co-op entities and settings are implemented. Below are some mapping fe
 
 # New mapping features
 - Global sound/model replacement files can replace everything. Player movement sounds, default weapon sounds/effects, HUD selection sounds, etc. Stop adding weapon sounds to view model animations.
-- `weapon_knife` is a built-in entity.
-- `info_landmark` has new spawnflags for creating spawn points to speed up map porting.
-  - 1 = Create spawn points on the floor, oriented away from the nearest level change.
-  - 2 = Use angles (in case the spawns are facing the wrong way).
-- `env_rain` creates rain conveyors automatically in outdoor areas. [See Demo](https://www.youtube.com/watch?v=n7CcZTkufaY&t=3492s)
-  - `spawnflags 1` = Rain starts disabled. Triggering toggles rain on/off.
-  - To change density, replace the rain models with a `.gmr` file (`models/hlcoop_v2/weather/rain*.bsp`). The rain texture can be swapped out with bspguy (right click image -> import). Splash sounds can be replaced with a `.gsr` file `sound/hlcoop/weather/rain*.wav`
-  - There is an `env_snow` entity too but it looks bad in maps that aren't totally covered in snow textures. The snow isn't moving like I want either.
 - `.res` files are obsolete. Don't bother making one. The mod knows how to precache everything clients need.
-- New system for creating custom weapons which doesn't introduce input lag or break lag compensation. [Guide here](https://github.com/wootguy/SevenKewp/wiki/Custom-Weapons).
+
+See the [Entity Guide](https://github.com/wootguy/SevenKewp/wiki/Entity-Guide) for entities unique to this mod.  
+See the [Custom Weapons](https://github.com/wootguy/SevenKewp/wiki/Custom-Weapons) guide to learn how to make custom weapons (no coding required).
 
 # Client commmands
 Cheat commands useful for testing maps. The big 3 are `god`, `noclip`, and `impulse 101` for all weapons. You don't use the `cl_` versions here.
