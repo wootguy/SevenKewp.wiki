@@ -56,6 +56,7 @@ mp_mergemodels | Set to 1 to merge most item world models and reduce model preca
 mp_npcidletalk | Set to 0 to disable idle talking in monsters like OP4 grunts and scientists. Reduces precache count.
 mp_objectboost | Enables the incredibly broken and fun pushable physics from steam_legacy
 mp_one_pickup_per_player | Disables respawn on all weapons, ammo, and items. Each player can pickup the same item once. Dying and respawning resets the pickup limit for yourself.
+mp_max_pvs_corpses | Limit the number of corpses in a VIS zone. A corpse that can see more than `sv_max_pvs_corpses` other corpses from its perspective will despawn some of those corpses.
 mp_soundvariety | Limits sound variety to reduce precache count. 3 = max of 3 sounds per action per monster. 10 is a good starting point to nerf the talking monsters. Then try 3, then 2. 1 will probably be annoying.
 mp_startflashlight | Sets whether or not to start with a flashlight, and the starting battery level. Examples:<br>50 = start with 50% battery and a flashlight<br>0 = start with 0% battery and a flashlight.<br>-1 = start with 0% battery and NO flashlight.<br>-51 = start with 50% battery and NO flashlight
 mp_use_only_pickups | Forces all weapons, ammo, and items to be use-only
@@ -67,14 +68,15 @@ weapon_hud_file | Globally change the default HUD path for a weapon. It works th
 
 # The Nerfer
 
-I'm irritated by maps that add respawning monsters or increase monster HP for no good reason. Two new cvars were created to undo those changes across all maps. These aren't cvars I think mappers should be touching, but here's how they work.
+I'm irritated by maps that add respawning monsters, increased monster HP, or make slight damage adjustments for no good reason. Three new cvars were created to undo those changes across all maps. These aren't cvars I think mappers should be touching, but here's how they work.
 
 CVar | Description
 --- | ---
 mp_bulletsponges| 0 = Never allow increased monster health.<br>1 = Always allow increased monster health.<br>2 = Allow increased monster health if there is a "good" reason for it (custom model, death trigger, osprey/apache with a targetname, glow effect, or 90000+ HP)
 mp_maxmonsterrespawns | -1 = Allow monsters to respawn infinite times<br>0 = Never allow respawning monsters.<br> N = Allow monsters to respawn up to `N` times.
+mp_skill_allow | 0 = Don't use custom skill file. 1 = Use custom skill file.
 
-My defaults are `mp_bulletsponges 2` and `mp_maxmonsterrespawns 1`. Special exceptions are made for maps like `svencooprpg` where infinite monster respawns are a gimmick and can be stopped by destroying the spawner.
+My defaults are `mp_bulletsponges 2`, `mp_maxmonsterrespawns 1`, and `mp_skill_allow 0`. Special exceptions are made for maps like `svencooprpg` where infinite monster respawns are a gimmick and can be stopped by destroying the spawner. I'll enable skill files in maps like sc_shogo_b where the gimmick of the map is that everything dies in 1 hit.
 
 <details>
   <summary>More thoughts</summary>
