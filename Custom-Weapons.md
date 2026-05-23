@@ -1,8 +1,4 @@
-Custom Weapons can be created two ways. The classic method is to create a new subclass of `CBasePlayerWeapon` and recompile the server. If you want the weapon to hit what you're aiming at and not feel laggy, you would also need recompile and distribute a new version of the client. This is a hassle when porting dozens of weapons used only once per map/mod port.
-
 A new weapon system in this mod can create new weapons without a client update, without introducing input lag, and without breaking lag compensation. This is done through config files that define the attributes and event-based behavior for the weapon. It is more limiting than a scripting system, but easier to for newbies to get started with. No coding experience is required.
-
-Weapon data is sent to clients on demand, meaning you can edit weapon behavior live, even if the weapon is being used by a player. An example of this is a [weapon that has a silencer attachment](https://github.com/wootguy/HLCMapPlugins/blob/01c1731c633259a4d33fe0aa3a49395426328211/io/weapon_p228sil.cpp). You could add update the sounds, accuracy, recoil, etc. when the silencer is added. Or maybe you want an experience mod where the fire rate and reload speed increases with your power level.
 
 # Creating a new weapon
 
@@ -45,3 +41,11 @@ custom_weapon_alias weapon_good_glock weapon_9mmhandgun
 entity_remap weapon_9mmhandgun weapon_good_glock
 hl_weapon_remap weapon_9mmhandgun weapon_good_glock
 ```
+
+# Advanced usage
+
+Weapon data is sent to clients on demand, meaning you can edit weapon behavior live, even if the weapon is being used by a player. An example of this is a [weapon that has a silencer attachment](https://github.com/wootguy/HLCMapPlugins/blob/01c1731c633259a4d33fe0aa3a49395426328211/io/weapon_p228sil.cpp). You could add update the sounds, accuracy, recoil, etc. when the silencer is added. Or maybe you want an experience mod where the fire rate and reload speed increases with your power level.
+
+This and other server-side logic can be added by creating a subclass of `CWeaponCustom` for your weapon. Register the weapon using the classname override like so:  
+`custom_weapon my_map/my_good_weapon my_good_weapon`  
+and then link your C++ class to the `my_good_weapon` classname. Check the virtual methods in [CWeaponCustom.h](https://github.com/wootguy/SevenKewp/blob/4c74b64bbfa8b1c5212bce5486fb1db5e9e16bde/dlls/weapon/CWeaponCustom.h#L111-L136) to see where you can inject your custom logic.
