@@ -78,7 +78,7 @@ impulse 222 | Use a weapon's tertiary attack (dual uzi)
   - 32 -> 64 max weapons
   - 127 -> 999 max clip size
   - 255 -> 999 max ammo
-- Generic custom weapon prediction system allows servers to make new hitscan weapons without a client update (documentation coming with the v1.0.0 release).
+- Generic custom weapon prediction system allows servers to make new hitscan weapons without a client update ([guide](https://github.com/wootguy/SevenKewp/wiki/Custom-Weapons)).
 
 # Fixes
 - Mouse trapped inside a rectangle with m_rawinput 1 (3f6e2ae3c86e0d0fa2bbc9ccd355f3a35195082b)
