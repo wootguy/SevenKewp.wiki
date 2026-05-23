@@ -1,13 +1,20 @@
-When players ask how to make a map for this mod, I usually tell them to make a map for sven and we'll test it on my server. It's [too complicated](https://github.com/wootguy/SevenKewp/wiki/Server-Setup) to set up a local server to test things currently.
+If you're a Sven Co-op mapper, just make a map for sven and I'll port it eventually. It's complicated to develop for this mod. If you want to try anyway, check these guides:
 
-Most Sven Co-op entities and settings are implemented. Below are some mapping features unique to this mod. See [this guide](https://github.com/wootguy/bspguy/wiki/Porting-Sven-Co%E2%80%90op-Maps-to-Half%E2%80%90Life) to learn how run modern sven maps in HL without crashing. See [this guide](https://github.com/wootguy/SevenKewp/wiki/Common-Porting-Problems) for solutions to common entity and gameplay problems.
+Wiki | Description
+--- | ---
+[Server Setup](https://github.com/wootguy/SevenKewp/wiki/Server-Setup) | Set up a local server set up for testing. Includes basic instructions for the automatic map conversion script.
+[bspguy Porting Guide](https://github.com/wootguy/bspguy/wiki/Porting-Sven-Co%E2%80%90op-Maps-to-Half%E2%80%90Life) | Problems and solutions for porting Svengine maps to Half-Life. Focuses on solving crashes and overflows.
+[Common Porting Problems](https://github.com/wootguy/SevenKewp/wiki/Common-Porting-Problems) | Solutions to common entity and gameplay problems when porting Sven Co-op maps.
+[Entity Guide](https://github.com/wootguy/SevenKewp/wiki/Entity-Guide) | Documentation for entities unique to this mod.
+[Custom Weapons](https://github.com/wootguy/SevenKewp/wiki/Custom-Weapons) | Guide for creating custom weapons.
+
+If you do manage to create or port a map, tell me and we'll test it on [my server](https://wootguy.github.io/hlcoop_web/). I appreciate any help I can get. There are hundreds of maps left to port.
+
+As a Sven Co-op mapper, the lower limits in Half-Life will be harder to deal with. The biggest pains are the lower model and Alloc Block limits. Use func_detail when possible and merge models into one to save on model slots. Scale up textures to reduce the Alloc Block count. The 8192 world leaf limit can also be a problem, but you need tons of world details to exceed that (io_v1, crystal_mission_1). The +/-4k world boundary is a somewhat soft limit, but players who don't use the custom client will thank you for not exceeding that (combat effects look proper, less net data, player sprays work). 
 
 # New mapping features
 - Global sound/model replacement files can replace everything. Player movement sounds, default weapon sounds/effects, HUD selection sounds, etc. Stop adding weapon sounds to view model animations.
 - `.res` files are obsolete. Don't bother making one. The mod knows how to precache everything clients need.
-
-See the [Entity Guide](https://github.com/wootguy/SevenKewp/wiki/Entity-Guide) for entities unique to this mod.  
-See the [Custom Weapons](https://github.com/wootguy/SevenKewp/wiki/Custom-Weapons) guide to learn how to make custom weapons (no coding required).
 
 # Client commmands
 Cheat commands useful for testing maps. The big 3 are `god`, `noclip`, and `impulse 101` for all weapons. You don't use the `cl_` versions here.
