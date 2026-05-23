@@ -10,6 +10,8 @@ You can then add a `weapon_big` entity somewhere in the map or add it to the map
 
 After creating a new weapon config and loading it into a map, type in the `autoreloadweps` command in your client console. This will automatically scan all loaded weapon configs for updates and refresh your settings live. No need to restart the server or rejoin (unless you added new models or sounds that aren't precached yet). If you want to reload the configs manually then type in `reloadweps` instead.
 
+When you've finished the weapon, use the `dumpwepcfg` command to create a nicely formatted config file in the `valve/weapons/dump/` folder. It will organize events by actions and align all the attribute values.
+
 # Creating a new ammo entity
 Ammo entities are much simpler than weapons. They are registered with the `custom_ammo` CFG command, which works the same as `custom_weapon` command. The config layout is the same as custom weapon configs.
 
