@@ -42,7 +42,7 @@ impact_primary_world<br>impact_secondary_world<br>impact_tertiary_world<br>impac
 impact_primary_monster<br>impact_secondary_monster<br>impact_tertiary_monster<br>impact_primary_alt_monster | Trigger when a bullet/projectile/beam impacts a monster. The event position is set to the point of impact.
 
 # Event Delay
-All events share this attribute. It won't be included in the event type tables. Think of it as an extended definition of the event condition.
+All events share this attribute. It won't be included in the event type tables.
 
 Attribute | Type | Default | Description
 --- | --- | --- | ---
