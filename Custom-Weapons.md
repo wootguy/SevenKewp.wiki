@@ -12,7 +12,7 @@ After creating a new weapon config and loading it into a map, type in the `autor
 
 # Config format
 
-Configs are in the INI format and are usually organized by action (`Primary attack`, `Secondary attack`, `Reload`). Here's an [example config](https://github.com/wootguy/SevenKewp_data/blob/1e64fb0d174b676431b7486839d507b1ae5fe485/weapons/weapon_eagle.txt). Comments can begin with `;` or `//` or `#`. Commented text is ignored by the weapon parser.
+Configs are in the INI format and are usually organized by action (`Primary attack`, `Secondary attack`, `Reload`). Here's an [example config](https://github.com/wootguy/SevenKewp_data/blob/a4b5358d40aec7beabb516f2c1a8ae51147e1608/weapons/weapon_eagle.txt). Comments can begin with `;` or `//` or `#`. Commented text is ignored by the weapon parser.
 
 For explanations of each section and attribute, see these guides:
 
