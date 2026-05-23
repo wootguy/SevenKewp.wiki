@@ -8,6 +8,10 @@ $\color{#00dd00}{event}$ = This section defines an event trigger. This is always
 $\color{#ff0000}{condition}$ = The condition which triggers the event. See [Event Conditions](#event-conditions) for valid values.  
 $\color{#00ffff}{type}$ = The type of event that will be triggered. See [Event Types](https://github.com/wootguy/SevenKewp/wiki/Custom-Weapon-Event-Types) for valid values.
 
+Example:  
+`[event.primary_clip_is_1.weapon_anim]`  
+This event would play a weapon animation when the primary clip equals 1 after an attack.
+
 # Event Conditions
 Conditions describe when the event will trigger.
 
