@@ -36,3 +36,5 @@ Configures primary/secondary ammo.
 Attribute | Type | Default | Description
 --- | --- | --- | ---
 type| string | "" | Name of a registered ammo type. Can be your own custom ammo type or one of [the defaults](https://github.com/wootguy/SevenKewp/blob/dc0662f344156ca46b2fa8262f4cae452b32918a/dlls/weapon/weapons.cpp#L515-L531).
+
+(wiki wip)
