@@ -32,6 +32,12 @@ trigger2 | Same as trigger but kills the entity.
 # New map CFG commands
 CVar | Description
 --- | ---
+custom_ammo | Register a custom ammo entity. Takes a path to an ammo config as a parameter. Example: `custom_weapon aomdc/ammo_beretta` would load the config at `weapons/aomdc/ammo_beretta.txt`.
+custom_ammo_alias | Add an alias for an ammo entity registered with `custom_ammo`. Useful for porting maps that use inconsistent classnames (`ammo_gun` and `ammo_Gun`).
+custom_weapon | Register a custom weapon. Takes a path to a weapon config as a parameter. Example: `custom_weapon aomdc/weapon_axe` would load the config at `weapons/aomdc/weapon_axe.txt`. To override the class for a config, add a second parameter. For example, `custom_weapon aomdc/weapon_hammer weapon_hammer` would register the weapon using the custom class for `weapon_hammer` instead of the generic `weapon_custom_ini`. This is used to extend config-based weapons with new server-side logic.
+custom_weapon_alias | Add an alias for a weapon registered with `custom_weapon`. Useful for porting maps that use inconsistent classnames (`weapon_gun` and `weapon_Gun`).
+entity_remap | Replaces an entity class with something else. Takes `<old_classname>` and `<new_classname>` as parameters. For example, `entity_remap weapon_crowbar monster_zombie` would replace all crowbar entities with zombies.
+hl_weapon_remap | Remaps a stock Half-Life weapon to a SevenKewp weapon. Takes `<hl_weapon_classname>` and `<sevenkewp_weapon_classname>` as parameters. For example, `hl_weapon_remap weapon_9mmhandgun weapon_aom_glock` would give a SevenKewp player an AOM glock if they tried to pick up a Half-Life glock.
 hud_file | Overrides player HUD elements. You can replace or add new HL25-style icon sets here. The file format matches the default `hud.txt` file. Example: `hud_file path/to/custom_hud.txt`
 include_cfg | Executes another map CFG. For porting large campaigns without duplicating cvars.
 mp_bigmap | Must be set to 1 for maps that are bigger than the +/-4096 HL grid. Otherwise many effects won't work. Off by default to save precache slots. `bigmap` effects are very expensive network-wise, so don't port a big map that has lots of action outside of the +/-4k grid, otherwise you'll be seeing a lot of `Reliable channel overflowed`.
