@@ -1,4 +1,4 @@
-New CVars in this mod used to configure the server. For map-specific CVars, see the [Mapping & Porting Guide](https://github.com/wootguy/SevenKewp/wiki/Mapping-&-Porting-Guide).
+New CVars in this mod used to configure the server. For map-specific CVars, see the [Map Configuration](https://github.com/wootguy/SevenKewp/wiki/Map-Configuration).
 
 Command | Description
 --- | ---
