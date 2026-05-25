@@ -60,6 +60,7 @@ mp_npcidletalk | Set to 0 to disable idle talking in monsters like OP4 grunts an
 mp_objectboost | Enables the incredibly broken and fun pushable physics from steam_legacy
 mp_one_pickup_per_player | Disables respawn on all weapons, ammo, and items. Each player can pickup the same item once. Dying and respawning resets the pickup limit for yourself.
 mp_max_pvs_corpses | Limit the number of corpses in a VIS zone. A corpse that can see more than `sv_max_pvs_corpses` other corpses from its perspective will despawn some of those corpses.
+mp_quakemap | Aligns monsters and player corpses to the floor, and disables player ducking. Does not fix living players sinking into the ground. Use with Quake 1 BSPs.
 mp_soundvariety | Limits sound variety to reduce precache count. 3 = max of 3 sounds per action per monster. 10 is a good starting point to nerf the talking monsters. Then try 3, then 2. 1 will probably be annoying.
 mp_startflashlight | Sets whether or not to start with a flashlight, and the starting battery level. Examples:<br>50 = start with 50% battery and a flashlight<br>0 = start with 0% battery and a flashlight.<br>-1 = start with 0% battery and NO flashlight.<br>-51 = start with 50% battery and NO flashlight
 mp_use_only_pickups | Forces all weapons, ammo, and items to be use-only
