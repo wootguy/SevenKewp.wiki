@@ -10,7 +10,7 @@ mp_damage_points | Score points given per point of damage dealt.
 mp_debug_tracers | Compare your client predicted tracers with the server tracers. For troubleshooting predicted hitscans.
 mp_default_medkit | if 1, provide a medkit by default in every map.
 mp_edictsorting | Sorts edict list by entity index priority. Allows many more entities to exist without overflowing the low client limits (1365 for legacy, 1665 for HL25).
-mp_explosionbug | Enables classic hit detection for explosives (grenade in vent hits everything nearby).
+mp_explosionbug | Enables the broken explosion hit detection from vanilla HL (grenades in vents become mini nukes)
 mp_hevsuit_voice | Enable/disable the HEV suit voice.
 mp_itemdespawntime | Time in seconds before dropped items despawn.
 mp_itemrepicktime | Time in seconds before the same weapon can be picked up again from a spawner.
@@ -29,4 +29,3 @@ plugin_auto_update | if 1, automatically check for and apply plugin updates on m
 plugin_update_path | Path to the pending plugin update folder. Plugins in this folder replace current plugins at the next auto update.
 pluginlistfile | Name of the plugin list file (plugins.txt).
 sv_colorcon | Colorize the server console.
-
