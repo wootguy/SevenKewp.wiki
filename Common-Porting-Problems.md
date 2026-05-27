@@ -9,7 +9,7 @@ The vanilla HL client doesn't reset the text fade timer when a new message is re
 Convert music to an .mp3 file and use ambient_music instead. `stopsound` commands are sent to players to prevent stuttering mic audio during/after cutscenes and on respawn.
 
 ### Balance is off and sven maps are too easy
-Half-Life doesn't have any built in [damage resistances](https://github.com/wootguy/ClassicModeDeluxe/blob/b38aec508bfab5b4cbeb8f1873585509fdc1bd41/skill_hl_normal.cfg#L4-L13). This means things die about 2-3x quicker.
+Half-Life doesn't have any built in [damage resistances](https://github.com/wootguy/ClassicModeDeluxe/blob/b38aec508bfab5b4cbeb8f1873585509fdc1bd41/skill_hl_normal.cfg#L4-L13). This means things die about 2-3x quicker. In most cases this is how I want the maps to work anyway. Bullet sponges aren't fun. In cases where there is a custom skill file it could be better to lower the hit multipliers so things aren't dying in 1 hit.
 
 ### Weapon huds from sven don't work in Half-Life
 Use the [hud_create.py](https://github.com/wootguy/SevenKewp/blob/master/scripts/hud_create.py) script to generate HL25 compatible HUD files. It's meant to be used alongside the map conversion script, so place all map content next to it. Copy over valve/ sprite files as needed. It can generate both weapon hud files and custom system HUDs (health, armor, flashlight, etc.). You can test different sprite resolutions with the `hud_scale` cvar (or use the command menu options).
@@ -17,8 +17,10 @@ Use the [hud_create.py](https://github.com/wootguy/SevenKewp/blob/master/scripts
 ### Not-precached boxes are spammed when shooting a wall in a certain area of the map
 Add `mp_bigmap 1` to the map CFG. Bullet decals and all other temporary entity effects are replaced with real entities when outside of the +/-4k world boundaries, so that vanilla HL players can see them.
 
+Update: These boxes are only visible to HL clients since the client was updated to v0.4.0. Check the server console for precache warnings instead.
+
 ### Hunk_AllocName: failed on XXXXXX bytes
-Add `-heapsize 65536` to the server launch options. Large maps that use lots of custom content need this. The max value is 131072.
+Add `-heapsize 65536` to the server launch options. Maps with lots of custom models need this. The max value is 131072.
 
 ### func_tank* isn't moving/attacking
 It gets stuck easily on nearby monsters. If it's bounding box intersects a monster, it won't move at all. Things like monster_furniture can also cause this. Make the turret nonsolid if it's necessary for a monster to be touching it.
