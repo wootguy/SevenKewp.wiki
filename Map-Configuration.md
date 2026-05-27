@@ -14,7 +14,6 @@ mp_bigmap | Must be set to 1 for maps that are bigger than the +/-4096 HL grid. 
 mp_blood_color_alien | Change the default color for alien blood ([engine palette index](https://github.com/wootguy/SC_AngelScript/wiki/Temporary-Entities#miscellaneous))
 mp_blood_color_human | Change the default color for human blood ([engine palette index](https://github.com/wootguy/SC_AngelScript/wiki/Temporary-Entities#miscellaneous))
 mp_blood_scale | Change the scale of blood effects
-mp_explosionbug | Enables the broken explosion hit detection from vanilla HL (grenades in vents become mini nukes)
 mp_flashlight | New value "2" enables opposing force nightvision.
 mp_flashlight_charge | Multiplier for flashlight charge speed. 1 = 100%
 mp_flashlight_drain | Multiplier for flashlight drain speed. 1 = 100%
@@ -24,7 +23,6 @@ mp_hud_color | Change the default HUD color. Values are 3 digit hex strings (`80
 mp_keep_inventory | Works the same as the keep_inventory keyvalue for trigger_changelevel when set to 1. Kept inventory is added in addition to the map default, and health/armor is restored.<br><br>When set to 2, the exact state of the player is saved and loaded in the next map. That includes health, armor, active weapon, flashlight battery, and weapon clips. If the player ever dies, their equipment is reset to the map default.
 mp_mergemodels | Set to 1 to merge most item world models and reduce model precache count.
 mp_npcidletalk | Set to 0 to disable idle talking in monsters like OP4 grunts and scientists. Reduces precache count.
-mp_objectboost | Enables the incredibly broken and fun pushable physics from steam_legacy
 mp_one_pickup_per_player | Disables respawn on all weapons, ammo, and items. Each player can pickup the same item once. Dying and respawning resets the pickup limit for yourself.
 mp_max_pvs_corpses | Limit the number of corpses in a VIS zone. A corpse that can see more than `sv_max_pvs_corpses` other corpses from its perspective will despawn some of those corpses.
 mp_quakemap | Aligns monsters and player corpses to the floor, and disables player ducking. Does not fix living players sinking into the ground. Use with Quake 1 BSPs.
