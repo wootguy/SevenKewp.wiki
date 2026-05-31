@@ -5,6 +5,7 @@ Command | Description
 adminlistfile | Name of the admin list file (admins.txt).
 mp_antiblock | Enables position swapping by holding your USE key while touching a player.
 mp_antiblock_cooldown | How long a player needs to wait before swapping again after a "rude" swap. A rude swap is when you swap with someone who wasn't aware you were going to swap with them (they're not looking at you).
+mp_barnacle_paralyze | If 1, disables your weapons while barnacled.
 mp_chat_interval | Supress player chat messages sent faster than this (seconds).
 mp_damage_points | Score points given per point of damage dealt.
 mp_debug_tracers | Compare your client predicted tracers with the server tracers. For troubleshooting predicted hitscans.
