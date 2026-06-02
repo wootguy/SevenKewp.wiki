@@ -168,7 +168,7 @@ ammo_pool | string | default | Valid values:<br>`default` = Spend from the prima
 cooldown | time | 0ms | Time to wait before you can attack again.
 cooldown_fail | time | 0ms | Time to wait before you can attack again, after failing an attack (underwater, no ammo).
 accuracy | float | 0 | Degrees of accuracy for the crosshair.
-empty_sound | string | weapons/357_cock.wav | Sound played when trying to attack without enough ammo.
+empty_sound | string | weapons/357_cock.wav | Sound played when an attack fails (under water, no ammo).
 
 ## Charged attacks
 The following attributes are for charged attacks. These are for weapons like the minigun or gauss that need you to hold the attack button down before the attack begins.
@@ -176,7 +176,8 @@ The following attributes are for charged attacks. These are for weapons like the
 Attribute | Type | Default | Description
 --- | --- | --- | ---
 charge_mode | string | none | Controls how the weapon charges up for an attack. Valid values:<br>`none` = Attack does not need to charge up.<br>`constant_fire` = Fire constantly after chargeup finishes, and until the attack button is released (minigun behavior).<br>`single_fire` = Fire a single shot when charged up, then charge down.<br>`single_fire_cancellable` = Fire a single shot when charged up, then charge down. The attack can be cancelled if the attack key was released before the charge up finished.<br>`single_fire_on_release` = Fire a single shot when the player releases the attack button (gauss behavior).
-charge_time | time | 0ms | Time to charge before an attack can begin.
+charge_time | time | 0ms | Time to reach full charge.
+charge_cancel_time | time | 0ms | Minimum time to charge before attacking or cancelling the attack.
 charge_ammo_mode | string | spend_on_attack | How to spend ammo while charging up the attack. Valid values:<br>`spend_on_attack` = Spend ammo when attacking (minigun behavior).<br>`spend_during_chargeup` = Spend ammo gradually as the attack charges up (gauss behavior).
 overcharge_time | time | 0ms | Time an attack can be charged before overcharge events are triggered. 0 = never overcharge.
 overcharge_mode | string | cancel | What to do when overcharged. Valid values:<br>`cancel` = Cancel the attack.<br>`continue` = Allow the attack and/or continue charging.
