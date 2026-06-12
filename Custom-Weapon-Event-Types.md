@@ -85,7 +85,7 @@ burst_delay | time | 0ms | Delay between bullets when firing more than one.
 damage | integer | 0 | Damage dealt by each bullet.
 accuracy | float | 0.00 | Degrees of accuracy for each bullet.
 tracer_color | string | default | Color of the bullet tracers. Valid values:<br>`white` = Neon white.<br>`red` = Neon red.<br>`green` = Neon green.<br> `blue` = Neon blue.<br>`blue2` = Pale purple-ish blue.<br>`default` = Color set by tracerred/tracergreen/tracerblue client cvars.<br>`yellow` = Similar to orange.<br>`orange` = Most saturated orange.<br>`orange2` = Slightly pinkish.<br>`orange3` = Identical to orange2.<br>`orange4` = Slightly brighter.<br>`tan` = Similar to orange.
-tracer_frequency | integer | 0 | Draw a tracer for every `N` bullets fired. 0 = Draw a tracer for every bullet.
+tracer_frequency | integer | 0 | Draw a tracer for every `N` bullets fired. 0 = No tracers.
 flash_size | string | none | How bright the muzzle flash is, for player illumination. Seems to be an unimplemented feature. Most stock weapons use `normal` or `bright` flashes. `none` disables the yellow light muzzle flash effect.
 flags | List of flags | | Valid flags:<br>`dynamic_spread` = Accuracy widens while moving and tightens while crouching.<br>`no_decal` = Don't apply impact decals.<br>`no_sound` = Don't play impact sounds.
 
