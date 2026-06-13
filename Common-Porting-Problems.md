@@ -48,6 +48,10 @@ If it's not a bug in the SevenKewp entity, then it's probably related to how ent
 
 Edict sorting is normally enabled so that non-networked entities can be moved to higher indexes in the edict list. This frees up edict slots which are very low for vanilla HL players, especially those on the legacy engine (1365 for legacy, 1665 for HL25, 8192 for sven).
 
+### Custom weapon recoil doesn't match sven
+
+Recoil in sven is doubled server-side. That is, if recoil punches your view up 10 degrees, then the server will shoot bullets out at 20 degrees. If the weapon recoil is small, you might want to double it to make the weapon roughly as hard to use as in sven. For large recoils it's probably too irritating to have the recoil doubled. I've chosen not to replicate this behavior in the server code because i want the crosshair to be accurate.
+
 ### Client crashes with no error
 Possible causes:
 - A model texture has more than 512x512 pixels
