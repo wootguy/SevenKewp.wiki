@@ -61,3 +61,30 @@ Weapon data is sent to clients on demand, meaning you can edit weapon behavior l
 This and other server-side logic can be added by creating a subclass of `CWeaponCustom` for your weapon. Register the weapon using the classname override, like so:  
 `custom_weapon my_map/weapon_good weapon_good`  
 and then link your C++ class to the `weapon_good` classname. Check the virtual methods in [CWeaponCustom.h](https://github.com/wootguy/SevenKewp/blob/4c74b64bbfa8b1c5212bce5486fb1db5e9e16bde/dlls/weapon/CWeaponCustom.h#L111-L136) to see where you can inject your custom logic.
+
+# Weapon HUDs
+
+## Create a new weapon HUD
+Create the following BMP files and place them next to the `hud_create.py` script. The base resolution is the `640` sprite size. The script automatically creates `320`, `1280`, and `2560` resolution images for HL25.
+
+Required bitmaps:
+- `weapon.bmp` = deselected weapon icon (170x45)
+- `weapon_s.bmp` = selected weapon icon (170x45)
+
+Optional icons:
+- `ammo.bmp` = primary ammo icon (24x24)
+- `ammo2.bmp` = secondary ammo icon (24x24)
+- `crosshair.bmp` = weapon crosshair (24x24)
+- `autoaim.bmp` = autoaim crosshair (24x24)
+- `zoom.bmp` = scope sprite (size doesn't matter, as long as it's less than 512x512)
+
+Run `python hud_create.py weapon` to compile the weapon HUD.
+
+## Convert an existing HUD
+HL25 HUD sprites support higher sprite resolutions, so you have to convert HUDs from other mods for them to work properly. Use the `hud_create.py` script to do this automatically.  
+
+`python hud_create.py weapon sprites/asdf/weapon_test.txt`  
+
+In the above example, `weapon_test.txt` is a HUD configuration file for a weapon. The script will parse that and create a new sprite atlas and config that's HL25 compatible. If it complains about missing sprites like `640hud*` or `crosshairs` then copy those from your `Half-Life/valve/sprites/` folder into the `sprites/` folder next to your script.
+
+For Sven Co-op weapons, you'll need to copy the `640hud*` sprites from its mod folder or else ammo icons will be cropped wrong. You can keep the HL `crosshairs.spr` for consistent coloring.
