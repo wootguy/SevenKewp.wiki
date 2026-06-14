@@ -78,7 +78,9 @@ Optional icons:
 - `autoaim.bmp` = autoaim crosshair (24x24)
 - `zoom.bmp` = scope sprite (size doesn't matter, as long as it's less than 512x512)
 
-Run `python hud_create.py weapon` to compile the weapon HUD.
+Run `python hud_create.py weapon` to compile the weapon HUD. You'll need to edit the sprite paths in the resulting .txt file to point to wherever you want the sprite to be.
+
+If you ever update need to update this HUD after distributing to a server, then you need to move the HUD config to a new folder. You can't rename the HUD .txt file without also renaming the weapon, and clients won't get the new version if it's edited without being moved.
 
 ## Convert an existing HUD
 HL25 HUD sprites support higher sprite resolutions, so you have to convert HUDs from other mods for them to work properly. Use the `hud_create.py` script to do this automatically.  
