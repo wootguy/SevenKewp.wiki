@@ -90,3 +90,12 @@ HL25 HUD sprites support higher sprite resolutions, so you have to convert HUDs 
 In the above example, `weapon_test.txt` is a HUD configuration file for a weapon. The script will parse that and create a new sprite atlas and config that's HL25 compatible. If it complains about missing sprites like `640hud*` or `crosshairs` then copy those from your `Half-Life/valve/sprites/` folder into the `sprites/` folder next to your script.
 
 For Sven Co-op weapons, you'll need to copy the `640hud*` sprites from its mod folder or else ammo icons will be cropped wrong. You can keep the HL `crosshairs.spr` for consistent coloring.
+
+## Custom icons
+
+Custom weapon HUDs can have custom icons which you name yourself. Make a folder and place BMP files inside. Use 640 resolution sprites. 320, 1280, and 2560 resolution images are created automatically. The folder path and name determines what will be written in the hud config. Use `sprites/my_map/hud_firemodes/` if the sprite will be `sprites/my_map/hud_firemodes.spr`. Then run this command to generate the sprite and hud config:
+
+`python hud_create.py custom sprites/my_map/hud_firemodes`
+
+You'll get a `hud_firemode.txt` and a `hud_firemodes.spr`. Copy the sprite to the target folder if it looks good. Then copy lines from the .txt into your weapon HUD config (don't forget to increase the sprite count on the top line). You should then be able to reference the new icons in your weapon config.
+
