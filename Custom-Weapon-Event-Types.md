@@ -150,7 +150,7 @@ sprite | string | | Path to a sprite to attach to the model.
 sprite_color | RGBA | 0 0 0 0 | Color of the sprite attachment.
 angles | vector | 0 0 0 | Initial orientation of the projectile, relative to aim angles.
 angular_velocity | vector | 0 0 0 | Spin speed of the projectile (vertical, horizontal, tilt).
-offset | vector | 0 0 0 | Projectile offset relative to player head position.
+position | vector | 0 0 0 | Projectile offset relative to player head position, given in right, forward, and up units.
 player_vel_inf | vector | 0 0 0 | How much player velocity is added to the projectile velocity, given in right, up, and forward percentage. 1.0 = 100%.
 follow_mode | string | | Unimplemented.
 follow_radius | float | 0 | Unimplemented.
