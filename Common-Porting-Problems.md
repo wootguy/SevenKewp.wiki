@@ -57,7 +57,7 @@ Follow these rules when making sprites that work in software mode:
 - Use only the `parallel` sprite type. All others get stretched weirdly depending on your perspective.
 - Never use frame origins. All frames must be centered perfectly or else they'll be cropped and stretched by perspective.
 - Alpha-tested sprites must use black for the transparent color, or else you will see the background color in certain render modes.
-- Never use the "Solid" render mode on sprites or else they render with inverted transparency.
+- Never use the "Solid" render mode on sprites or else they render with inverted transparency. The "Texture" mode looks identical in OpenGL so use that instead.
 
 ### Client crashes with no error
 Possible causes:
