@@ -52,6 +52,12 @@ Edict sorting is normally enabled so that non-networked entities can be moved to
 
 Recoil in sven is doubled server-side. That is, if recoil punches your view up 10 degrees, then the server will shoot bullets out at 20 degrees. If the weapon recoil is small, you might want to double it to make the weapon roughly as hard to use as in sven. For large recoils it's probably too irritating to have the recoil doubled. I've chosen not to replicate this behavior in the server code because i want the crosshair to be accurate.
 
+### Sprites look weird in the software renderer
+Follow these rules when making sprites that work in software mode:
+- Use only the `parallel` sprite type. All others get stretched weirdly depending on your perspective.
+- Never use frame origins. All frames must be centered perfectly or else they'll be cropped and stretched by perspective.
+- Alpha-tested sprites must use black for the transparent color, or else you will see the background color in certain render modes.
+
 ### Client crashes with no error
 Possible causes:
 - A model texture has more than 512x512 pixels
