@@ -11,7 +11,7 @@
    app_update 90 -beta steam_legacy validate
    ```
 3. Copy the contents of `SevenKewp/build/output/` to `Half-Life/valve/` in your Half-Life dedicated server.
-4. Build and install [my fork of ReHLDS](https://github.com/wootguy/rehlds). This is required for some maps.
+4. Build and install [my fork of ReHLDS](https://github.com/wootguy/rehlds). The mod crashes without this (rehlds will be optional in the future).
     1. Windows users:
         1. Open `rehlds/msvc/ReHLDS.sln`. Select `OK` if asked to retarget.
         4. Optional: If you're setting up a public server, right-click the `ReHLDS` project and select `Properties` -> `Configuration Manager`. Change the `Active solution configuration` to `Release`. This gives much better performance.
