@@ -9,7 +9,7 @@ Wiki | Description
 [Custom Weapons](https://github.com/wootguy/SevenKewp/wiki/Custom-Weapons) | Guide for creating custom weapons.
 [Map Configuration](https://github.com/wootguy/SevenKewp/wiki/Map-Configuration) | New CVars for map CFGs.
 
-If you do manage to create or port a map, tell me and we'll test it on [my server](https://wootguy.github.io/hlcoop_web/). I appreciate any help I can get. There are hundreds of maps left to port.
+If you do manage to create or port a map, tell me and we'll test it on [my server](https://wootguy.github.io/hlcoop_web/). I appreciate any help I can get. Check [this spreadsheet](https://docs.google.com/spreadsheets/d/1UAEJQot_KHDnJj9jK1TRHbcBom1iwJ66A0-c-2RXKyw) if you want to port something and don't know which map to work on.
 
 As a Sven Co-op mapper, the lower limits in Half-Life will be harder to deal with. The biggest pains are the lower model and Alloc Block limits. Use func_detail when possible and merge models into one to save on model slots. Scale up textures to reduce the Alloc Block count. The 8192 world leaf limit can also be a problem, but you need tons of world details to exceed that (io_v1, crystal_mission_1). The +/-4k world boundary is a somewhat soft limit, but players who don't use the custom client will thank you for not exceeding that (combat effects look proper, less net data, player sprays work). 
 
