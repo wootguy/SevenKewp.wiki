@@ -24,6 +24,12 @@
 1. Try it out! Example launch command:  
    `hlds.exe +map c1a1 -dll dlls/server.dll +maxplayers 32 +developer 1 -heapsize 65536 -num_edicts 4096 +servercfg "" +log on`
 
+## Troubleshooting
+### There is an error about loading .so files on Linux and the server fails to start ("LoadLibrary failed on ...").
+The .so libs in the Half-Life folder may be incompatible with your system. Deleting the .so files that the server is complaining about may fix this. Or try symlinking your system libs in place of the Half-Life libs, like so:  
+`ln -fs /usr/lib/i386-linuxgnu/libxxx.so ./libxxx.so`  
+Half-Life is a 32-bit program so you must use 32-bit libraries with it.
+
 # Building native plugins
 Native plugins are tightly integrated with the mod code and have full access to its classes and utilities. This makes native plugins powerful but easily broken by mod updates. Here's how to build them.
 
