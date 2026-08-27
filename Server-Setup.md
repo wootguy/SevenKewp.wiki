@@ -1,28 +1,47 @@
 # Building the server
-1. Install dependendies.  
-   Windows: Install Git, CMake, and Visual Studio  
-   Debian: `apt install git cmake build-essential gcc-multilib g++-multilib libc6-dev-i386 mesa-common-dev`
-1. Open a shell somewhere and clone the repo: `git clone --recurse-submodules https://github.com/wootguy/SevenKewp`
-1. `cd SevenKewp` and `git checkout` the latest release commit, which as of this writing is [v0.4.0](https://github.com/wootguy/SevenKewp/tree/v0.4.0) (`git checkout 55d9a46`)
-1. `git submodule update --init --recursive` in case the submodules changed between the latest release commit and the latest commit.
-1. Run `scripts/build_server_and_plugins.bat` (Windows) or `scripts/build_server_and_plugins.sh` (Linux).
-2. Intall the official Half-Life dedicated server from [SteamCMD](https://developer.valvesoftware.com/wiki/SteamCMD#Downloading_SteamCMD). The `steam_legacy` beta is needed for ReHLDS compatibility:
+
+## Prerequisites  
+Windows users:  
+Install Git, CMake, and Visual Studio.
+  
+Linux users:  
+Install git, CMake, a compiler, and 32-bit libraries for cross-compiling.  
+Debian packages: `apt install git cmake build-essential gcc-multilib g++-multilib libc6-dev-i386 mesa-common-dev`
+
+## Install HLDS
+1. Install the official Half-Life dedicated server from [SteamCMD](https://developer.valvesoftware.com/wiki/SteamCMD#Downloading_SteamCMD). The `steam_legacy` beta is required for ReHLDS compatibility:
    ```
    login anonymous
    app_set_config 90 mod cstrike
    app_update 90 -beta steam_legacy validate
    ```
-3. Copy the contents of `SevenKewp/build/output/` to `Half-Life/valve/` in your Half-Life dedicated server.
-4. Build and install [my fork of ReHLDS](https://github.com/wootguy/rehlds). The mod crashes without this (rehlds will be optional in the future).
+1. Test that HLDS is working with this command. Run this in the `steamapps/common/Half-Life/` folder that was downloaded in the previous step.  
+   `hlds.exe +map crossfire +maxplayers 32 +developer 1 +log on`  
+   You should be able to join the server in the LAN tab of the in-game server browser.
+
+## Install ReHLDS
+ReHLDS is required for SevenKewp to load, but will be optional in the future.
+
+1. Build and install [my fork of ReHLDS](https://github.com/wootguy/rehlds).
     1. Windows users:
         1. Open `rehlds/msvc/ReHLDS.sln`. Select `OK` if asked to retarget.
         4. Optional: If you're setting up a public server, right-click the `ReHLDS` project and select `Properties` -> `Configuration Manager`. Change the `Active solution configuration` to `Release`. This gives much better performance.
         5. Right click `Solution 'ReHLDS'` and select `Build Solution`
         6. Copy the `.exe` and `.dll` files from `SevenKewp/rehlds/msvc/Debug` (or `Release`) over the existing files in your `Half-Life/` folder on the dedicated server. `Director.dll` is special and goes into `Half-Life/valve/dlls/` instead.
+1. Test that ReHLDS is installed correctly by launching the server again.  
+   `hlds.exe +map crossfire +maxplayers 32 +developer 1 +log on`  
+    In the server console, enter the `rescount` command. You should see some statistics about models/sounds/etc. If nothing happens, you're still running HLDS and need to fix your ReHLDS install.
+
+## Install SevenKewp
+1. Open a shell somewhere and clone the repo: `git clone --recurse-submodules https://github.com/wootguy/SevenKewp`
+1. `cd SevenKewp` and `git checkout` the latest release commit, which as of this writing is [v0.4.0](https://github.com/wootguy/SevenKewp/tree/v0.4.0) (`git checkout 55d9a46`)
+1. `git submodule update --init --recursive` in case submodules have changed between the latest tag and the latest master commit.
+1. Run `scripts/build_server_and_plugins.bat` (Windows) or `scripts/build_server_and_plugins.sh` (Linux).
+3. Copy the contents of `SevenKewp/build/output/` to `Half-Life/valve/` in your Half-Life dedicated server.
 1. Copy the contents of `SevenKewp/sevenkewp/` to `Half-Life/valve/` on your dedicated server. The `.cfg` files must be in `valve/`, but you can copy everything else to `valve_downloads/` if you want.
 1. Add `-dll dlls/server.dll` (Windows) or `-dll dlls/server.so` (Linux) to the launch options of your dedicated server. If you use metamod, then add `gamedll dlls/server.dll` (or `.so`) to metamod's `config.ini` instead.  
 1. Try it out! Example launch command:  
-   `hlds.exe +map c1a1 -dll dlls/server.dll +maxplayers 32 +developer 1 -heapsize 65536 -num_edicts 4096 +servercfg "" +log on`
+   `hlds.exe +map sc_test -dll dlls/server.dll +maxplayers 32 +developer 1 -heapsize 131072 -num_edicts 7727 +servercfg "" +log on`  
 
 ## Troubleshooting
 ### There is an error about loading .so files on Linux and the server fails to start ("LoadLibrary failed on ...").
