@@ -3,6 +3,8 @@
    Windows: Install Git, CMake, and Visual Studio  
    Debian: `apt install git cmake build-essential gcc-multilib g++-multilib libc6-dev-i386 mesa-common-dev`
 1. Open a shell somewhere and clone the repo: `git clone --recurse-submodules https://github.com/wootguy/SevenKewp`
+1. `cd SevenKewp` and `git checkout` the latest release commit, which as of this writing is [v0.4.0](https://github.com/wootguy/SevenKewp/tree/v0.4.0) (`git checkout 55d9a46`)
+1. `git submodule update --init --recursive` in case the submodules changed between the latest release commit and the latest commit.
 1. Run `scripts/build_server_and_plugins.bat` (Windows) or `scripts/build_server_and_plugins.sh` (Linux).
 2. Intall the official Half-Life dedicated server from [SteamCMD](https://developer.valvesoftware.com/wiki/SteamCMD#Downloading_SteamCMD). The `steam_legacy` beta is needed for ReHLDS compatibility:
    ```
