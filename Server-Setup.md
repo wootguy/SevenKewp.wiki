@@ -34,9 +34,10 @@ ReHLDS is required for SevenKewp to load, but will be optional in the future.
 
 ## Install SevenKewp
 1. Open a shell somewhere and clone the repo: `git clone --recurse-submodules https://github.com/wootguy/SevenKewp`
-1. `cd SevenKewp` and `git checkout` the latest release commit, which as of this writing is [v0.4.0](https://github.com/wootguy/SevenKewp/tree/v0.4.0) (`git checkout 55d9a46`)
+1. `cd SevenKewp` and `git checkout` the latest release tag, which as of this writing is [v0.4.0](https://github.com/wootguy/SevenKewp/tree/v0.4.0) (`git checkout v0.4.0`)
 1. `git submodule update --init --recursive` in case submodules have changed between the latest tag and the latest master commit.
-1. Run `scripts/build_server_and_plugins.bat` (Windows) or `scripts/build_server_and_plugins.sh` (Linux).
+1. Run `scripts/build.bat` (Windows) or `scripts/build.sh` (Linux).
+   1. The v0.4.0 release is missing these scripts, grab them [here](https://github.com/wootguy/SevenKewp/tree/master/scripts).
 3. Copy the contents of `SevenKewp/build/output/` to `Half-Life/valve/` in your Half-Life dedicated server.
 1. Copy the contents of `SevenKewp/sevenkewp/` to `Half-Life/valve/` on your dedicated server. The `.cfg` files must be in `valve/`, but you can copy everything else to `valve_downloads/` if you want.
 1. Add `-dll dlls/server.dll` (Windows) or `-dll dlls/server.so` (Linux) to the launch options of your dedicated server. If you use metamod, then add `gamedll dlls/server.dll` (or `.so`) to metamod's `config.ini` instead.  
@@ -55,7 +56,7 @@ Native plugins are tightly integrated with the mod code and have full access to 
 1. Set up the mod project as described in the previous section
 2. Open a shell in `SevenKewp/plugins/`
 3. Clone all the plugin repos you want. Example: `git clone https://github.com/wootguy/HLCMapPlugins/`
-4. Run the build script again: `scripts/build_server_and_plugins.bat` (Windows) or `scripts/build_server_and_plugins.sh` (Linux)
+4. Run the build script again: `scripts/build.bat` (Windows) or `scripts/build.sh` (Linux)
 5. Copy the contents of `SevenKewp/build/output/` to `valve/` on your dedicated server.
 6. Repeat steps 4 and 5 whenever the mod updates.
 
