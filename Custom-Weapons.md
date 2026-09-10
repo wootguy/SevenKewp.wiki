@@ -46,6 +46,8 @@ entity_remap weapon_9mmhandgun weapon_good_glock
 hl_weapon_remap weapon_9mmhandgun weapon_good_glock
 ```
 
+Default weapon names must be lowercase.
+
 ## Replacing a stock ammo entity with a custom version
 
 Replacing stock ammo entities is simpler because all of them are config-based. There's no need for the `entity_remap` or `hl_weapon_remap` commands. These two CFG commands are enough to replace `ammo_357` with `ammo_50cow`:
