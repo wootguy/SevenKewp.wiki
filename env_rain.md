@@ -12,4 +12,4 @@ targetname | Name used to toggle rain on/off.
 
 Spawnflag | Description
 --- | ---
-1 | Rain starts disabled. 
+1 : Start off | Rain starts disabled. 
