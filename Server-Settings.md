@@ -30,3 +30,15 @@ plugin_auto_update | if 1, automatically check for and apply plugin updates on m
 plugin_update_path | Path to the pending plugin update folder. Plugins in this folder replace current plugins at the next auto update.
 pluginlistfile | Name of the plugin list file (plugins.txt).
 sv_colorcon | Colorize the server console.
+
+## ReHLDS settings
+Additional settings in [my ReHLDS fork](https://github.com/wootguy/rehlds).
+
+Command | Description
+--- | ---
+sv_max_client_edicts | 1365 is the max entities a steam_legacy client can receive on join. If a new type of client is failing to connect due to an invalid index, then lowering this may help.
+sv_precache_bspmodels | The server can have more models precached than clients. By disabling BSP model precaching, the game dll can move server-side BSP models to the end of the precache list, thus allowing more models to precache client-side. Server-side models are used in entities like trigger_once, which are not networked to clients but are still needed server-side for collision detection.
+sv_printcvar | Reduces log spam from CVars.<br>0 = Don't log any CVar info.<br>1 = Print only changes to CVars.<br>2 = Print changes and initial CVars every map load (HLDS behavior).
+sv_retouch | Fixes bugs with monsters not being affected by things like trigger_push or trigger_hurt while not moving. Possibly causes other bugs. Set to 1 to enable.
+sv_steam_auth | Set to 0 to disable steam authentication. New clients will get a fake Steam ID starting from STEAM_0:1:1000000000. This makes it easy to stress test with Xash3d. Without this you would need to run Steam in a sandbox for each test client.
+sv_vis_test_limit | Limits the amount of tests that can run to determine if an entity is visible or not. Giant models sometimes need 10k+ tests which can greatly reduce server performance. A sane value is 4000-8000. Set back to 0 to restore model visibility while experimenting.
