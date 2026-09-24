@@ -37,6 +37,7 @@ Additional settings in [my ReHLDS fork](https://github.com/wootguy/rehlds).
 Command | Description
 --- | ---
 sv_max_client_edicts | 1365 is the max entities a steam_legacy client can receive on join. If a new type of client is failing to connect due to an invalid index, then lowering this may help.
+sv_lowercase | Set to 1 to lowercase all precached resources. Recommended for case-sensitive Linux FastDL servers. You should also lowercase all map files when enabling this.
 sv_precache_bspmodels | The server can have more models precached than clients. By disabling BSP model precaching, the game dll can move server-side BSP models to the end of the precache list, thus allowing more models to precache client-side. Server-side models are used in entities like trigger_once, which are not networked to clients but are still needed server-side for collision detection.
 sv_printcvar | Reduces log spam from CVars.<br>0 = Don't log any CVar info.<br>1 = Print only changes to CVars.<br>2 = Print changes and initial CVars every map load (HLDS behavior).
 sv_retouch | Fixes bugs with monsters not being affected by things like trigger_push or trigger_hurt while not moving. Possibly causes other bugs. Set to 1 to enable.
