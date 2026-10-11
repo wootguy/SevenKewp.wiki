@@ -39,7 +39,7 @@ ReHLDS is required for SevenKewp to load, but will be optional in the future.
 1. Run `scripts/build.bat` (Windows) or `scripts/build.sh` (Linux).
    1. The v0.4.0 release is missing these scripts, grab them [here](https://github.com/wootguy/SevenKewp/tree/master/scripts).
 3. Copy the contents of `SevenKewp/build/output/` to `Half-Life/valve/` in your Half-Life dedicated server.
-1. Copy the contents of `SevenKewp/sevenkewp/` to `Half-Life/valve/` on your dedicated server. The `.cfg` files must be in `valve/`, but you can copy everything else to `valve_downloads/` if you want.
+1. Copy the contents of `SevenKewp/sevenkewp/` to `Half-Life/valve/` on your dedicated server. The `.cfg` files and `delta.lst` must be in `valve/`, but you can copy everything else to `valve_downloads/` if you want.
 1. Add `-dll dlls/server.dll` (Windows) or `-dll dlls/server.so` (Linux) to the launch options of your dedicated server. If you use metamod, then add `gamedll dlls/server.dll` (or `.so`) to metamod's `config.ini` instead.  
 1. Try it out! Example launch command:  
    `hlds.exe +map sc_test -dll dlls/server.dll +maxplayers 32 +developer 1 -heapsize 131072 -num_edicts 7727 +servercfg "" +log on`  
